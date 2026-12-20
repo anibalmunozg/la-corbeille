@@ -564,6 +564,7 @@ nav.bas{background:var(--band)}
 #dRing{animation:ring 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ring{from{transform:scale(.5);opacity:.5}to{transform:scale(1.8);opacity:0}}
 .actions3{margin-top:20px}
+.actions3:has(.act:not([hidden]):only-child){grid-template-columns:1fr}
 .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mcard{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;flex-wrap:wrap}
 .mcard b{min-width:0}
@@ -713,7 +714,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b
 
 // ---------- accueil / setup ----------
 function vue(v){['accueil','setup','salle','jeu'].forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function majDb(){$('dbNote').textContent=db?t('dbOn'):dbEtat==='attente'?t('dbWait'):t('dbOff')}
+function majDb(){const off=!db&&dbEtat!=='attente';document.querySelectorAll('[data-go=create],[data-go=join]').forEach(b=>b.hidden=off);$('dbNote').hidden=off;$('dbNote').textContent=db?t('dbOn'):t('dbWait');if(off&&S.setup.kind!=='solo'&&!$('setup').hidden){S.setup.kind='solo';setupTxt();err()}}
 function setupTxt(){const k=S.setup.kind;$('setupT').textContent=t(k+'T');$('fCode').hidden=k!=='join';$('fMode').hidden=$('fDur').hidden=k==='join';$('bStart').textContent=k==='join'?t('go'):t('start')}
 function setup(kind,mode){S.setup.kind=kind;if(mode)S.setup.mode=mode;$('err').textContent='';appliquer();vue('setup');$('nom').value=$('nom').value||ls.get('corb-nom')||''}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setup(b.dataset.go));
@@ -725,7 +726,7 @@ const err=m=>$('err').textContent=m||'';
 $('bStart').onclick=()=>{const n=$('nom').value.trim();if(!n)return err(t('errName'));ls.set('corb-nom',n);
   const k=S.setup.kind;if(k==='solo')solo(n);else if(k==='create')creer(n);else{const c=$('codeIn').value.trim();if(c.length!==6)return err(t('errCode6'));rejoindre(c,n)}};
 
-(async()=>{try{db=await window.claude?.use?.('db')}catch(e){db=null}dbEtat='fini';majDb();const s=ls.get('corb-session');if(db&&s?.code)rejoindre(s.code,s.nom,true)})();
+(async()=>{try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}dbEtat='fini';majDb();const s=ls.get('corb-session');if(db&&s?.code)rejoindre(s.code,s.nom,true)})();
 setTimeout(()=>{if(dbEtat==='attente'){dbEtat='lent';majDb()}},10000);
 
 // ---------- multi ----------
