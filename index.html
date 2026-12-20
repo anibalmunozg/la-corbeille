@@ -832,12 +832,14 @@ function bots(tt,n=3){
   const P=S.sim.P,A=S.A;
   return[['bot1','hold'],['bot2','mom'],['bot3','con'],['bot4','bal'],['bot5','gam']].slice(0,n).map(([k,st],b)=>{
     let cash=DEPART,pos={},real={},x=0;const r=rng(S.partie.seed+b+7);
-    const ach=(ids,fr)=>{const part=cash*fr/ids.length;ids.forEach(i=>{const pp=P[i][x],q=Math.floor(part/(pp*(1+F)));if(q>0){cash-=q*pp*(1+F);const o=pos[i]||{q:0,c:0};o.q+=q;o.c+=q*pp*(1+F);pos[i]=o}})};
-    const tout=()=>{for(const i in pos){const o=pos[i],vv=o.q*P[i][x]*(1-F);cash+=vv;real[i]=(real[i]||0)+vv-o.c}pos={}};
-    if(st==='hold')ach([...A.keys()].sort(()=>r()-.5).slice(0,Math.min(6,A.length)),.92);
-    else if(st==='bal'){ach([...A.keys()],.95);for(x=15;x<=tt;x+=15){tout();ach([...A.keys()],.95)}}
-    else if(st==='gam'){ach([Math.floor(r()*A.length)],.95);for(x=12;x<=tt;x+=12){tout();ach([Math.floor(r()*A.length)],.95)}}
-    else for(x=6;x<=tt;x+=6){const rk=[...A.keys()].sort((a,c)=>P[a][x]/P[a][x-6]-P[c][x]/P[c][x-6]);tout();ach(st==='mom'?rk.slice(-3):rk.slice(0,3),.95)}
+    const FB=F*3,ach=(ids,fr)=>{const part=cash*fr/ids.length;ids.forEach(i=>{const pp=P[i][x],q=Math.floor(part/(pp*(1+FB)));if(q>0){cash-=q*pp*(1+FB);const o=pos[i]||{q:0,c:0};o.q+=q;o.c+=q*pp*(1+FB);pos[i]=o}})};
+    const alea=n=>[...A.keys()].sort(()=>r()-.5).slice(0,n);
+    const tout=()=>{for(const i in pos){const o=pos[i],vv=o.q*P[i][x]*(1-FB);cash+=vv;real[i]=(real[i]||0)+vv-o.c}pos={}};
+    if(st==='hold')ach(alea(Math.min(4,A.length)),.6);
+    else if(st==='bal'){ach([...A.keys()],.6);for(x=20;x<=tt;x+=20){tout();ach([...A.keys()],.6)}}
+    else if(st==='gam'){ach(alea(1),.7);for(x=10;x<=tt;x+=10){tout();ach(alea(1),.7)}}
+    else for(x=12;x<=tt;x+=8){const rk=[...A.keys()].sort((a,c)=>P[a][x-4]/P[a][x-12]-P[c][x-4]/P[c][x-12]);tout();
+      const top=st==='mom'?rk.slice(-5):rk.slice(0,5);ach(r()<.35?alea(3):top.sort(()=>r()-.5).slice(0,3),.65)}
     let v=cash;for(const i in pos)v+=pos[i].q*P[i][tt];return{id:k,nom:t(k),desc:t(k+'d'),valeur:v,cash,pos,real}});
 }
 
