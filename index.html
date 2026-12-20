@@ -6,13 +6,13 @@
 <title>La Corbeille</title>
 <meta name="claude:search" content="Jeu de bourse multijoueur et solo : on investit 100 000 crédits virtuels dans des secteurs, des régions ou des sociétés fictives dont les cours bougent toutes les quelques secondes, au gré de dépêches et de conseillers plus ou moins fiables. Quatre modes (amateur, intermédiaire, expert, délirant), parties de 15 min à 1 h, en français, espagnol, anglais ou italien. Ressemble à un simulateur de trading coloré façon appli boursière, avec carte de chaleur, classement en direct et bilan de fin de partie.">
 <meta name="description" content="Juego de bolsa: invierte 100 000 créditos virtuales en sectores, regiones o empresas ficticias. Solo contra robots o con amigos. FR · ES · EN · IT.">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.png?v=3" type="image/png">
+<link rel="apple-touch-icon" href="icono-180.png?v=3">
+<link rel="manifest" href="manifest.json?v=3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="La Corbeille · Juego de bolsa">
 <meta property="og:description" content="Compra barato, vende caro. Juego de bolsa en solo o con amigos.">
-<meta property="og:image" content="https://anibalmunozg.github.io/la-corbeille/miniatura.png">
+<meta property="og:image" content="https://anibalmunozg.github.io/la-corbeille/miniatura.png?v=3">
 <meta property="og:url" content="https://anibalmunozg.github.io/la-corbeille/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07080a">
@@ -1171,5 +1171,6 @@ const boot=d=>{if(d?.nom&&!$('nom').value)$('nom').value=d.nom;if(d?.code)$('cod
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>
+<script>if('serviceWorker' in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
