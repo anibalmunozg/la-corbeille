@@ -66,7 +66,7 @@ input,select{min-height:48px;border:1px solid var(--line);border-radius:12px;bac
     <div class="wrap">
       <div class="top">
         <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ffcf3a"/><path d="M7 22l6-6 4 4 8-9" stroke="#121430" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>La Corbeille</div>
-        <div class="langs" id="langs"><button data-l="fr">FR</button><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="it">IT</button></div>
+        <div class="langs" id="langs"></div>
       </div>
       <div class="hero">
         <div>
@@ -539,6 +539,13 @@ nav.bas{background:var(--band)}
 .podium b{font-family:Inter}.podium i{border-radius:3px 3px 0 0;font-family:var(--mono)}
 .toast{border-radius:4px;background:var(--hd);color:var(--ink);border:1px solid var(--line);font:500 12.5px var(--mono);border-left:3px solid var(--brand)}
 .pied{border-color:var(--line)}
+.langs{position:relative;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+.langs .lbtn{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:600 13px var(--mono);opacity:1}
+.langs .lmenu{position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px;z-index:60;min-width:160px;box-shadow:0 10px 30px rgb(0 0 0/.5)}
+.langs .lmenu button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;padding:0 12px;border-radius:4px;color:var(--ink);background:none;font-size:14px}
+.langs .lmenu button em{font:600 12px var(--mono);font-style:normal;color:var(--mute)}
+.langs .lmenu button:hover{background:var(--hd)}
+.langs .lmenu button[aria-pressed=true]{background:rgb(47 129 247/.12);color:var(--brand)}.langs .lmenu button[aria-pressed=true] em{color:var(--brand)}
 .stepper{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
 .stepper button{width:44px;height:44px;border-radius:4px;background:var(--hd);border:1px solid var(--line);font-size:24px;font-weight:700;color:var(--ink)}
 .stepper button:disabled{opacity:.35}
@@ -706,7 +713,10 @@ const nf=d=>new Intl.NumberFormat(lang==='en'?'en-GB':lang,{minimumFractionDigit
 const cr=v=>nf(0).format(v)+' cr',px=v=>nf(2).format(v),pct=v=>(v>=0?'+':'−')+nf(2).format(Math.abs(v*100))+' %',ud=v=>v>=0?'u':'d';
 
 // ---------- langue ----------
-function langs(){['langs','langs2'].forEach(id=>{const el=$(id);if(!el.children.length)el.innerHTML=$('langs').innerHTML;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))})}
+const LNOM={fr:'Français',es:'Español',en:'English',it:'Italiano'};
+const GLOBE='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>';
+function langs(){['langs','langs2'].forEach(id=>{$(id).innerHTML=`<button type="button" class="lbtn" aria-haspopup="true" aria-expanded="false">${GLOBE}<span>${lang.toUpperCase()}</span></button><div class="lmenu" hidden>${LANGS.map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}"><span>${LNOM[l]}</span><em>${l.toUpperCase()}</em></button>`).join('')}</div>`})}
+document.addEventListener('click',e=>{const b=e.target.closest('.lbtn');document.querySelectorAll('.lmenu').forEach(m=>{const mine=b&&m.previousElementSibling===b;m.hidden=mine?!m.hidden:true;m.previousElementSibling.setAttribute('aria-expanded',!m.hidden)})});
 function appliquer(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
