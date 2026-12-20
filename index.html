@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Corbeille</title>
+<meta name="claude:search" content="Jeu de bourse multijoueur et solo : on investit 100 000 crédits virtuels dans des secteurs, des régions ou des sociétés fictives dont les cours bougent toutes les quelques secondes, au gré de dépêches et de conseillers plus ou moins fiables. Quatre modes (amateur, intermédiaire, expert, délirant), parties de 15 min à 1 h, en français, espagnol, anglais ou italien. Ressemble à un simulateur de trading coloré façon appli boursière, avec carte de chaleur, classement en direct et bilan de fin de partie.">
+<meta name="description" content="Juego de bolsa: invierte 100 000 créditos virtuales en sectores, regiones o empresas ficticias. Solo contra robots o con amigos. FR · ES · EN · IT.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="miniatura.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Corbeille · Juego de bolsa">
+<meta property="og:description" content="Compra barato, vende caro. Juego de bolsa en solo o con amigos.">
+<meta property="og:image" content="https://anibalmunozg.github.io/la-corbeille/miniatura.png">
+<meta property="og:url" content="https://anibalmunozg.github.io/la-corbeille/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4fa,#0b0d1c);--card:light-dark(#ffffff,#151935);--ink:light-dark(#121430,#eef0ff);--mute:light-dark(#62667f,#9da2c4);--line:light-dark(#e4e6f1,#252a4b);--band:light-dark(#3446f5,#2330b8);--brand:light-dark(#3446f5,#7b88ff);--sun:#ffcf3a;--up:light-dark(#079a6b,#34d49d);--down:light-dark(#e2464b,#ff6b70);--upBg:light-dark(#e1f6ee,#113a2d);--downBg:light-dark(#fde7e8,#3e1a21);--sh:0 1px 2px rgb(18 20 48/.06),0 8px 24px rgb(18 20 48/.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0;font-weight:700}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.pill{display:inline-block;font-style:normal;font-weight:600;font-size:13px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.u{background:var(--upBg);color:var(--up)}.pill.d{background:var(--downBg);color:var(--down)}
+.u{color:var(--up)}.d{color:var(--down)}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);font:700 13px Outfit,sans-serif}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn{min-height:48px;border-radius:14px;padding:0 20px;font-weight:600;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+input,select{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#accueil .band{background:var(--band);color:#fff;padding:0 16px 120px}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px Outfit,sans-serif;letter-spacing:-.01em}
+.logo svg{width:32px;height:32px}
+.langs{display:flex;gap:4px;background:rgb(255 255 255/.12);border-radius:99px;padding:4px}
+.langs button{min-height:36px;min-width:42px;border-radius:99px;font-weight:600;font-size:14px;color:#fff;opacity:.8}
+.langs button[aria-pressed=true]{background:#fff;color:var(--band);opacity:1}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:16px}
+.hero h1{font-size:clamp(44px,8vw,80px);font-weight:800;letter-spacing:-.03em;line-height:.95}
+.hero h1 span{color:var(--sun);display:block}
+.hero p{font-size:18px;opacity:.88;max-width:46ch;margin:20px 0 0}
+.illu{width:100%;height:auto;display:block}
+.trace{stroke-dasharray:900;stroke-dashoffset:900;animation:trace 2.4s .3s ease-out forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.flot{animation:flot 4s ease-in-out infinite alternate}
+@keyframes flot{to{transform:translateY(-10px)}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.illu{max-height:240px}.hero p{font-size:17px}}
+</style>
+<section id="accueil">
+  <div class="band">
+    <div class="wrap">
+      <div class="top">
+        <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ffcf3a"/><path d="M7 22l6-6 4 4 8-9" stroke="#121430" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>La Corbeille</div>
+        <div class="langs" id="langs"><button data-l="fr">FR</button><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="it">IT</button></div>
+      </div>
+      <div class="hero">
+        <div>
+          <h1><span data-i="heroT1"></span><span data-i="heroT2" style="color:#fff"></span></h1>
+          <p data-i="heroP"></p>
+        </div>
+        <div id="demo" aria-hidden="true">
+          <div class="dtag"><span class="live"><i></i>CORB-10</span><em class="pill u" id="dVar">+0,00 %</em></div>
+          <svg id="dChart"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26c46a" stop-opacity=".35"/><stop offset="1" stop-color="#26c46a" stop-opacity="0"/></linearGradient><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="dGrid"></g><path id="dArea" fill="url(#dg)"/><path id="dLine" fill="none" stroke="#26c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/><circle id="dRing" r="14" fill="#26c46a" opacity=".18"/><circle id="dDot" r="6" fill="#26c46a" stroke="#07080a" stroke-width="3"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<style>
+.actions3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-84px;padding:0 16px;max-width:1240px;margin-inline:auto}
+.act{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:20px;text-align:left;display:flex;gap:14px;align-items:flex-start;min-height:112px;transition:transform .15s}
+.act:hover{transform:translateY(-3px)}
+.act b{font:700 20px Outfit,sans-serif;display:block}
+.act small{color:var(--mute);font-size:14px;display:block;margin-top:4px}
+.act .ic{width:48px;height:48px;border-radius:14px}
+.act.solo{background:var(--sun);color:#121430}.act.solo small{color:#4a3d10}.act.solo .ic{background:#121430;color:var(--sun)}
+.modes{max-width:1240px;margin:44px auto 0;padding:0 16px}
+.modes h2{font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mcard{background:var(--card);border-radius:20px;padding:20px;text-align:left;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.mcard:hover{border-color:var(--brand)}
+.mcard b{font:700 20px Outfit,sans-serif}
+.mcard small{color:var(--mute);font-size:14px}
+.lvl{display:flex;gap:4px;margin-top:auto}.lvl i{width:18px;height:5px;border-radius:3px;background:var(--line)}.lvl i.on{background:var(--c)}
+.pied{max-width:1240px;margin:40px auto 0;padding:20px 16px 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+#dbNote{font-size:14px;color:var(--mute);max-width:1240px;margin:14px auto 0;padding:0 16px}
+@media(max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.actions3{grid-template-columns:1fr}.act{min-height:0}}
+@media(max-width:440px){.mgrid{grid-template-columns:1fr}}
+</style>
+  <div class="actions3">
+    <button class="act solo" data-go="solo"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b data-i="solo"></b><small data-i="soloD"></small></span></button>
+    <button class="act" data-go="create"><span class="ic" style="--c:var(--brand)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><b data-i="create"></b><small data-i="createD"></small></span></button>
+    <button class="act" data-go="join"><span class="ic" style="--c:#079a6b"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l4 4-4 4M14 12H4"/></svg></span><span><b data-i="join"></b><small data-i="joinD"></small></span></button>
+  </div>
+  <p id="dbNote"></p>
+  <div class="modes">
+    <h2 data-i="modes"></h2>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+  <p class="pied" data-i="virt"></p>
+</section>
+
+<style>
+.ecran{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+.ecran .top{padding:0 0 8px}
+.retour{min-height:44px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:6px}
+.ecran h2{font-size:clamp(30px,6vw,42px);margin:12px 0 20px}
+.lab{display:block;font-weight:600;font-size:14px;margin:22px 0 8px}
+.radios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.radio{position:relative;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer}
+.radio input{position:absolute;opacity:0;pointer-events:none}
+.radio:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,var(--card))}
+.radio b{font:700 17px Outfit,sans-serif;display:block}
+.radio small{color:var(--mute);font-size:13px;display:block;line-height:1.35;margin-top:2px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg .radio{justify-content:center;text-align:center;padding:12px 8px;font-weight:600;font-size:14px}
+.ecran .btn{width:100%;margin-top:28px;min-height:56px;font-size:17px;background:var(--band);color:#fff}
+.err{color:var(--down);font-size:14px;margin-top:12px;min-height:1.2em}
+@media(max-width:480px){.radios{grid-template-columns:1fr}}
+</style>
+<section id="setup" class="ecran" hidden>
+  <div class="top"><button class="retour" data-back>← <span data-i="back"></span></button><div class="langs" style="background:var(--card);box-shadow:var(--sh)" id="langs2"></div></div>
+  <h2 id="setupT"></h2>
+  <label class="lab" for="nom" data-i="pseudo"></label>
+  <input id="nom" maxlength="16" autocomplete="nickname" placeholder="Azero">
+  <div id="fCode"><label class="lab" for="codeIn" data-i="code"></label><input id="codeIn" maxlength="6" placeholder="ABC123" autocapitalize="characters" class="num" style="letter-spacing:.15em;font-weight:700"></div>
+  <div id="fMode"><span class="lab" data-i="mode"></span><div class="radios" id="modeRadios"></div></div>
+  <div id="fDur"><span class="lab" data-i="duree"></span><div class="seg" id="durRadios"></div></div>
+  <button class="btn" id="bStart"></button>
+  <div class="err" id="err" aria-live="polite"></div>
+</section>
+
+<style>
+#salle .code{font:800 clamp(40px,10vw,56px) Outfit,sans-serif;letter-spacing:.1em;background:var(--band);color:#fff;border-radius:20px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0}
+#salle .code button{font:600 15px Inter,sans-serif;letter-spacing:0;background:#fff;color:var(--band);border-radius:12px;min-height:44px;padding:0 16px}
+#listeSalle{list-style:none;padding:0;margin:0;background:var(--card);border-radius:16px;overflow:hidden}
+#listeSalle li{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+#listeSalle li:last-child{border:0}
+.meta{color:var(--mute);font-size:14px}
+</style>
+<section id="salle" class="ecran" hidden>
+  <div class="top"><button class="retour" data-quit>← <span data-i="quit"></span></button><span class="meta" id="salleMode"></span></div>
+  <h2 data-i="lobby"></h2>
+  <p class="meta" data-i="lobbyP"></p>
+  <div class="code"><span id="codeSalle" class="num"></span><button id="bCopier" data-i="copy"></button></div>
+  <ul id="listeSalle"></ul>
+  <button class="btn" id="bLancer" data-i="open"></button>
+  <p class="meta" id="attHote" data-i="waitHost" style="text-align:center;margin-top:20px"></p>
+</section>
+
+<style>
+#jeu{padding-bottom:150px}
+.jband{background:var(--band);color:#fff;padding:0 16px}
+.jtop{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0 12px}
+.jtop .logo{font-size:17px}.jtop .logo svg{width:26px;height:26px}
+.kpi{display:flex;gap:6px 28px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.kpi div{display:flex;flex-direction:column;font-size:12px;opacity:.95}
+.kpi div span{opacity:.75}
+.kpi b{font:700 20px Outfit,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .grand b{font-size:30px}
+.kpi .pill{background:rgb(255 255 255/.16);color:#fff;font-size:14px}
+.kpi .pill.u::before{content:"▲ ";font-size:10px}.kpi .pill.d::before{content:"▼ ";font-size:10px}
+.horloge{text-align:right;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.horloge b{font:700 22px Outfit,sans-serif;font-variant-numeric:tabular-nums;display:block}
+.horloge small{font-size:12px;opacity:.75;display:block}
+.horloge button{min-height:40px;min-width:40px;border-radius:12px;background:rgb(255 255 255/.16);color:#fff;font-weight:700}
+.horloge .finBtn{min-width:30px;min-height:30px;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;align-self:flex-start;background:rgb(255 255 255/.14);opacity:.8}.horloge .finBtn:hover{opacity:1;background:rgb(255 255 255/.24)}
+.prog{max-width:1240px;margin:0 auto;height:4px;background:rgb(255 255 255/.18);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .5s linear}
+.chips{max-width:1240px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:8px;background:rgb(255 255 255/.13);border-radius:99px;padding:6px 12px 6px 6px;color:#fff;font-size:14px;font-weight:600;min-height:40px}
+.chip .ic{width:28px;height:28px;border-radius:99px;background:#fff;font-size:10px}.chip .ic svg{width:16px;height:16px}
+.chip em{font-style:normal;font-weight:700}
+.chip.vide{padding:6px 12px;opacity:.75;font-weight:500}
+.tape{background:var(--sun);color:#121430;overflow:hidden;white-space:nowrap;font-weight:600;font-size:14px;height:38px;display:flex;align-items:center}
+.tape div{display:inline-block;padding-left:16px;animation:defil 60s linear infinite}
+.tape span{margin-right:48px}.tape span b{margin-right:8px;font-family:Outfit;font-weight:800}
+@keyframes defil{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape div{padding-left:16px}}
+@media(max-width:760px){.jtop{grid-template-columns:minmax(0,1fr) auto}.jtop .logo{display:none}.kpi{justify-content:flex-start;gap:4px 18px}.kpi .grand b{font-size:26px}.kpi .sec{display:none}}
+</style>
+<section id="jeu" hidden>
+  <div class="jband">
+    <div class="jtop">
+      <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ffcf3a"/><path d="M7 22l6-6 4 4 8-9" stroke="#121430" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="jMode"></span></div>
+      <div class="kpi">
+        <div class="grand"><span data-i="total"></span><b id="hTot">—</b></div>
+        <div><span data-i="pnl"></span><em class="pill" id="hPerf">—</em></div>
+        <div class="sec"><span data-i="cash"></span><b id="hCash">—</b></div>
+        <div class="sec"><span data-i="invested"></span><b id="hInv">—</b></div>
+      </div>
+      <div class="horloge"><div><b id="clock">—</b><small id="hCode"></small></div><button id="bPause" hidden aria-label="Pause">II</button><button id="bFin" class="finBtn" data-fin aria-label="Quit"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    </div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="chips" id="chips"></div>
+    <div class="tape" aria-live="off"><div id="tape"></div></div>
+  </div>
+
+<style>
+.jeuGrid{max-width:1240px;margin:0 auto;padding:20px 16px 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.pane{display:none}.pane[data-on]{display:block}
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ptitle h3{font-size:24px}
+.asideTabs{display:flex;gap:4px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:16px;box-shadow:var(--sh)}
+.asideTabs button{flex:1;min-height:40px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute)}
+.asideTabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:1000px){.jeuGrid{grid-template-columns:1fr}.asideTabs{display:none}}
+</style>
+  <div class="jeuGrid">
+    <div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{position:relative;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 14px 0;text-align:left;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.ch{display:flex;gap:10px;align-items:center}
+.cn{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.cn b{font:600 16px Outfit,sans-serif}.cn small{color:var(--mute);font-size:12.5px;margin-top:2px}
+.cp{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.cp b{font:700 22px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.sp{width:calc(100% + 28px);margin:8px -14px 0;height:54px;display:block}
+.sp .l{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+.sp[data-d=u] .l{stroke:var(--up)}.sp[data-d=u] .a{fill:var(--up);opacity:.1}
+.sp[data-d=d] .l{stroke:var(--down)}.sp[data-d=d] .a{fill:var(--down);opacity:.1}
+.held{position:absolute;bottom:10px;right:10px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+.tagf{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.35}
+@media(min-width:1001px){.cards.amateur{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.heat{display:grid;grid-template-columns:minmax(76px,auto) repeat(4,minmax(0,1fr));gap:6px;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:12px}
+.heat .hd{font:600 12px Inter,sans-serif;color:var(--mute);text-align:center;align-self:end;padding-bottom:4px}
+.heat .rl{display:flex;align-items:center;gap:6px;font:600 13px Outfit,sans-serif}
+.heat .rl .ic{width:30px;height:30px;border-radius:9px}.heat .rl .ic svg{width:17px;height:17px}
+.cell{border-radius:12px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:var(--ink);transition:background .4s}
+.cell b{font:700 16px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.cell small{font-size:12px;opacity:.75}
+.cell .dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:99px;background:var(--brand)}
+@media(max-width:520px){.heat{grid-template-columns:44px repeat(4,minmax(0,1fr));gap:4px;padding:8px}.heat .rl span:last-child{display:none}.cell{min-height:58px}.cell b{font-size:14px}.cell small{font-size:11px}}
+.macro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.macro div{background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:var(--sh);font-size:12px;color:var(--mute)}
+.macro b{display:block;font:700 18px Outfit,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.macro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filtres{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.filtres button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
+.filtres button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.liste{background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) 78px 70px 40px;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left;position:relative}
+.row:last-child{border:0}.row:hover{background:color-mix(in srgb,var(--brand) 5%,transparent)}
+.row .ch .ic{width:34px;height:34px;border-radius:10px}.row .ch .ic svg{width:18px;height:18px}
+.row .sp{width:100%;margin:0;height:30px}
+.row .pr{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.row .pill{justify-self:end}
+.rsi{font-size:12px;font-weight:700;text-align:center;border-radius:8px;padding:3px 0;background:var(--bg)}
+.rsi.hot{background:var(--downBg);color:var(--down)}.rsi.cold{background:var(--upBg);color:var(--up)}
+.row .held{position:static;justify-self:start;font-size:11px;padding:1px 6px;margin-left:6px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1.4fr) 70px 66px 34px;gap:8px;padding:10px}.row .sp{display:none}}
+</style>
+      <div class="pane" id="pMarket">
+        <div class="ptitle"><h3 data-i="tMarket"></h3><select id="tri" style="width:auto;min-height:40px" hidden></select></div>
+        <div class="macro" id="macro" hidden></div>
+        <div class="filtres" id="filtres" hidden></div>
+        <div id="marche"></div>
+      </div>
+    </div>
+
+<style>
+.box{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px;margin-bottom:16px}
+.alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:10px 0 14px}
+.alloc i{display:block;height:100%}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:13px}
+.leg span{display:flex;align-items:center;gap:6px}.leg span i{width:10px;height:10px;border-radius:3px;flex:none}.leg em{margin-left:auto;font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.minitabs{display:flex;gap:4px}.minitabs button{min-height:34px;padding:0 10px;border-radius:99px;font-size:13px;font-weight:600;color:var(--mute)}
+.minitabs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.prow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.prow:last-child{border:0}
+.prow .cn small{font-variant-numeric:tabular-nums}
+.prow .val{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-weight:600;font-variant-numeric:tabular-nums}
+.vide{color:var(--mute);font-size:15px;padding:8px 0}
+</style>
+    <div>
+      <div class="asideTabs" id="asideTabs" role="tablist">
+        <button data-v="pf" data-i="tPf"></button><button data-v="news" data-i="tNews"></button><button data-v="tips" data-i="tTips"></button><button data-v="rank" data-i="tRank"></button>
+      </div>
+      <div class="pane" id="pPf">
+        <div class="ptitle"><h3 data-i="tPf"></h3></div>
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b data-i="alloc"></b><div class="minitabs" id="allocBy"></div></div>
+          <div class="alloc" id="alloc"></div>
+          <div class="leg" id="leg"></div>
+        </div>
+        <div class="box" id="pfList"></div>
+      </div>
+
+<style>
+.ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.an{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh);text-align:center;font-size:12.5px;color:var(--mute)}
+.av{width:44px;height:44px;border-radius:99px;margin:0 auto 6px;display:grid;place-items:center;font:800 17px Outfit,sans-serif;color:#fff;background:var(--c)}
+.an b{display:block;color:var(--ink);font:600 15px Outfit,sans-serif}
+.an .rec{display:block;margin-top:4px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.tip{display:flex;gap:10px;margin-bottom:12px}
+.tip .av{width:36px;height:36px;font-size:14px;margin:0;flex:none}
+.bulle{background:var(--card);border-radius:4px 16px 16px 16px;padding:10px 14px;box-shadow:var(--sh);flex:1}
+.bulle header{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);margin-bottom:2px}
+.bulle header b{color:var(--ink)}
+.bulle .pill{margin-top:6px;font-size:12px}
+.pill.n{background:var(--bg);color:var(--mute)}
+.news{list-style:none;padding:0;margin:0}
+.news li{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--sh);display:flex;gap:12px;align-items:flex-start}
+.news li i{flex:none;width:8px;height:8px;border-radius:99px;margin-top:8px}
+.news small{display:block;color:var(--mute);font-size:12.5px}
+.rk{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rk:last-child{border:0}
+.rk .pos{font:800 20px Outfit,sans-serif;width:28px;text-align:center;color:var(--mute)}
+.rk.or .pos{color:#d9a400}.rk.moi{background:color-mix(in srgb,var(--brand) 8%,transparent);margin:0 -16px;padding-inline:16px}
+.rk .bar{height:6px;border-radius:3px;background:var(--brand);margin-top:6px;opacity:.85}
+.rk .cn{flex:1}
+button.rk{width:100%;text-align:left;cursor:pointer}button.rk.moi{width:calc(100% + 24px)}button.rk:hover{background:rgb(47 129 247/.08)}
+.rk .chev{color:var(--mute);font-size:20px;margin-left:2px}
+</style>
+      <div class="pane" id="pTips">
+        <div class="ptitle"><h3 data-i="tTips"></h3></div>
+        <div class="ans" id="ans"></div>
+        <div id="tips"></div>
+      </div>
+      <div class="pane" id="pRank">
+        <div class="ptitle"><h3 data-i="tRank"></h3></div>
+        <div class="box" id="rank"></div>
+      </div>
+      <div class="pane" id="pNews">
+        <div class="ptitle"><h3 data-i="tNews"></h3></div>
+        <ul class="news" id="news"></ul>
+      </div>
+    </div>
+  </div>
+
+<style>
+nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);display:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.bas button{flex:1;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mute)}
+nav.bas svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.bas button[aria-selected=true]{color:var(--brand)}
+@media(max-width:1000px){nav.bas{display:flex}}
+</style>
+  <nav class="bas" id="nav">
+    <button data-v="market"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/></svg><span data-i="tMarket"></span></button>
+    <button data-v="pf"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg><span data-i="tPf"></span></button>
+    <button data-v="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span data-i="tNews"></span></button>
+    <button data-v="tips"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i="tTips"></span></button>
+    <button data-v="rank"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3v2a3 3 0 01-3 3M7 6H4v2a3 3 0 003 3"/></svg><span data-i="tRank"></span></button>
+  </nav>
+</section>
+
+<style>
+.voile{position:fixed;inset:0;background:rgb(10 12 30/.5);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.feuille{background:var(--bg);width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
+@media(min-width:700px){.voile{align-items:center}.feuille{border-radius:24px}}
+.fh{display:flex;gap:12px;align-items:center}
+.fh .cn b{font-size:22px}
+.fermer{width:44px;height:44px;border-radius:99px;background:var(--card);font-size:18px;flex:none}
+.fprix{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.fprix b{font:800 34px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+#gDet{width:100%;height:200px;display:block;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--card);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mute)}
+.stats b{display:block;font:700 16px Outfit,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:14px;padding:4px;margin-top:16px}
+.side button{min-height:44px;border-radius:10px;font-weight:700;color:var(--mute)}
+.side button[aria-pressed=true][data-s=buy]{background:var(--up);color:#fff}
+.side button[aria-pressed=true][data-s=sell]{background:var(--down);color:#fff}
+.mont{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-size:14px;color:var(--mute)}
+.mont b{font:700 22px Outfit,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;padding:0;border:0;background:none;min-height:40px;accent-color:var(--brand)}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.presets button{min-height:40px;border-radius:10px;background:var(--card);font-weight:600;font-size:14px}
+#sum{font-size:13px;color:var(--mute);margin-top:10px;min-height:1.3em}
+#bOk{width:100%;min-height:56px;border-radius:16px;font-weight:700;font-size:17px;color:#fff;margin-top:12px}
+#bOk:disabled{opacity:.4;cursor:not-allowed}
+</style>
+<div class="voile" id="sheet" hidden>
+  <div class="feuille" role="dialog" aria-modal="true" aria-labelledby="fNom">
+    <div class="fh"><span class="ic" id="fIc"></span><div class="cn"><b id="fNom"></b><small id="fSub"></small></div><button class="fermer" id="bFerme" aria-label="Fermer">✕</button></div>
+    <div class="fprix"><b id="fPrix"></b><em class="pill" id="fVar"></em></div>
+    <svg id="gDet" role="img" aria-label="Historique"></svg>
+    <div class="stats" id="stats"></div>
+    <div id="help" hidden></div>
+    <div class="side" id="side"><button data-s="buy" data-i="buy"></button><button data-s="sell" id="bSideSell" data-i="sell"></button></div>
+    <div class="mont"><span data-i="amount"></span><b id="mVal">0</b></div>
+    <input type="range" id="rng" min="0" max="100" step="1" value="25" aria-label="%">
+    <div class="presets" id="presets"><button data-p="10">10 %</button><button data-p="25">25 %</button><button data-p="50">50 %</button><button data-p="100" data-i="max"></button></div>
+    <div id="sum" class="num"></div>
+    <button id="bOk"></button>
+  </div>
+</div>
+
+<style>
+.fin{max-width:720px}
+.fin h2{font-size:clamp(30px,6vw,44px);margin:6px 0 18px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:20px}
+.podium div{text-align:center;font-size:13px}
+.podium b{display:block;font:600 15px Outfit,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium i{display:grid;place-items:center;border-radius:14px 14px 4px 4px;margin-top:6px;font:800 26px Outfit,sans-serif;color:#121430;font-style:normal}
+.debrief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.debrief div{background:var(--card);border-radius:14px;padding:12px;font-size:13px;color:var(--mute)}
+.debrief b{display:block;font:700 19px Outfit,sans-serif;color:var(--ink);margin-top:2px}
+#toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:var(--sh);animation:tin .25s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+</style>
+<div class="voile" id="voileF" hidden>
+  <div class="feuille fin" role="dialog" aria-modal="true">
+    <p class="meta" style="margin:0" data-i="endT"></p>
+    <h2 id="fTitre"></h2>
+    <div class="podium" id="podium"></div>
+    <div class="debrief" id="debrief"></div>
+    <button class="btn" data-quit style="width:100%;margin-top:18px;background:var(--band);color:#fff" data-i="again"></button>
+  </div>
+</div>
+<div class="voile" id="voileP" hidden>
+  <div class="feuille" role="dialog" aria-modal="true" aria-labelledby="jNom">
+    <div class="fh"><span class="av" id="jAv" style="--c:var(--brand);width:40px;height:40px;margin:0"></span><div class="cn"><b id="jNom"></b><small data-i="tPf"></small></div><button class="fermer" id="bFermeP" aria-label="✕">✕</button></div>
+    <div class="fprix"><b id="jVal"></b><em class="pill" id="jPerf"></em></div>
+    <div class="stats" id="jStats" style="margin-top:12px"></div>
+    <div class="alloc" id="jAlloc"></div>
+    <div class="leg" id="jLeg"></div>
+    <div id="jList" style="margin-top:10px"></div>
+  </div>
+</div>
+<div class="voile" id="voileC" hidden>
+  <div class="feuille" role="alertdialog" aria-modal="true" aria-labelledby="cT" style="max-width:480px">
+    <h2 id="cT" data-i="cfT" style="font-size:28px;margin:4px 0 10px"></h2>
+    <p class="meta" id="cTxt" style="font-size:15px;margin:0 0 18px"></p>
+    <div id="cBtns" style="display:grid;gap:10px"></div>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07080a;--card:#0f1115;--hd:#171a20;--ink:#d9dde3;--mute:#7d8590;--line:#23272e;--band:#0c0e11;--brand:#2f81f7;--sun:#f5a623;--up:#26c46a;--down:#f2463e;--upBg:rgb(38 196 106/.16);--downBg:rgb(242 70 62/.18);--sh:none;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+body{font-size:14px}
+h1,h2,h3{font-family:Inter,sans-serif;letter-spacing:-.02em}
+.num,.kpi b,.fprix b,.stats b,.macro b,.cell b,.cell small,.row .pr,.pill,.mont b,.horloge b,#codeSalle,.rk .pos,.val,.an .rec,.leg em,.news small,#sum,.chip em,.debrief b,.podium div{font-family:var(--mono)}
+.ic{border-radius:4px}.btn,input,select{border-radius:4px}input,select{background:#0a0b0e}
+.pill{border-radius:2px}.pill.u{color:#3ddc7e}.pill.d{color:#ff6a62}
+.logo svg rect{fill:var(--up)}.logo svg path{stroke:#07080a}
+#accueil .band{background:var(--band);border-bottom:1px solid var(--line)}
+.langs{background:var(--card)!important;border:1px solid var(--line);border-radius:4px;box-shadow:none!important}.langs button{border-radius:3px;color:var(--mute);opacity:1;min-height:32px}.langs button[aria-pressed=true]{background:var(--brand);color:#fff}
+.hero h1 span{color:var(--up)}
+.trace{stroke:var(--up)}.illu path[fill="#ffcf3a"]{fill:var(--up)}.illu>circle[fill="#ffcf3a"]{fill:var(--up)}.flot{display:none}
+.act,.mcard,.radio{border-radius:4px;border:1px solid var(--line);background:var(--card)}
+.act.solo{background:var(--brand);color:#fff;border-color:var(--brand)}.act.solo small{color:#d6e4ff}.act.solo .ic{background:#fff;color:var(--brand)}
+.act b,.mcard b,.radio b{font-family:Inter,sans-serif}
+.radio:has(input:checked){border-color:var(--brand);background:rgb(47 129 247/.1)}
+.ecran .btn{background:var(--brand)}
+#salle .code{border-radius:4px;background:var(--card);border:1px solid var(--line);color:var(--up)}#salle .code button{background:var(--brand);color:#fff;border-radius:4px}
+#listeSalle{border-radius:4px;border:1px solid var(--line)}
+.jband{background:var(--band);border-bottom:1px solid var(--line)}
+.jtop .logo span{font-family:Inter;font-size:14px;color:var(--mute);font-weight:600}
+.kpi div span{opacity:1;color:var(--mute)}.kpi b{font-size:17px;color:var(--ink)}.kpi .grand b{font-size:24px;color:#fff}
+.kpi .pill.u{background:var(--upBg);color:var(--up)}.kpi .pill.d{background:var(--downBg);color:var(--down)}
+.horloge b{color:var(--sun);font-size:20px}.horloge small{color:var(--mute);opacity:1}
+.horloge button{border-radius:4px;background:var(--hd);border:1px solid var(--line);color:var(--ink)}
+.horloge .finBtn{border-radius:4px;background:var(--hd)}
+.prog{background:var(--line);height:2px}.prog i{background:var(--brand)}
+.chips{padding:8px 0 10px}
+.chip{border-radius:3px;background:var(--hd);border:1px solid var(--line);font-size:12.5px;min-height:32px;padding:3px 10px 3px 4px;color:var(--ink)}
+.chip .ic{width:24px;height:24px;border-radius:3px;background:var(--card)}
+.chip.vide{background:none;border-style:dashed;color:var(--mute)}
+.tape{background:#000;color:var(--ink);border-bottom:1px solid var(--line);height:30px;font:500 12.5px var(--mono)}
+.tape span b{font-family:var(--mono);font-weight:700}
+.jeuGrid{gap:10px;padding:10px 10px 0;max-width:1400px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.ptitle{background:var(--hd);padding:6px 10px;margin:0;border-bottom:1px solid var(--line);min-height:38px}
+.ptitle h3{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0}
+.ptitle select{min-height:28px!important;font-size:13px;padding:0 8px;background:var(--card)}
+#macro,#filtres{margin:10px 10px 0}#filtres{margin-bottom:8px}
+.macro div{border-radius:3px;background:var(--hd);border:1px solid var(--line);padding:8px 10px}.macro b{font-size:16px}
+.filtres button{border-radius:3px;background:var(--hd);min-height:30px;font-size:12.5px}.filtres button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.liste{border-radius:0;background:none}
+.row{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 88px 82px 40px;gap:10px;padding:7px 10px;font-size:13px}
+.row.norsi{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) 88px 82px}
+.row:nth-child(even){background:rgb(255 255 255/.018)}.row:hover{background:rgb(47 129 247/.09)}
+.row .ch .ic{width:28px;height:28px}.row .ch .ic svg{width:16px;height:16px}
+.cn b{font:600 13.5px Inter,sans-serif}.cn small{font-size:11.5px}
+.row .pr{font-size:13.5px;padding:2px 4px;border-radius:2px}
+.row .pill{width:100%;text-align:right;padding:3px 6px;font-size:12.5px}
+.rsi{border-radius:2px;font-family:var(--mono);background:var(--hd)}
+.held{border-radius:2px;font-family:var(--mono)}
+.fu{animation:fu .9s ease-out}.fd{animation:fd .9s ease-out}
+@keyframes fu{from{background:rgb(38 196 106/.55);color:#fff}}@keyframes fd{from{background:rgb(242 70 62/.55);color:#fff}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1.4fr) 74px 70px 34px;gap:4px 6px;padding:8px 8px 6px}.row.norsi{grid-template-columns:minmax(0,1.5fr) 76px 74px}.row .sp{display:block;grid-column:1/-1;grid-row:2;height:32px;margin-top:2px}}
+.heat{border-radius:0;background:none;padding:8px;gap:3px}
+.heat .rl{font:600 12.5px Inter,sans-serif}
+.cell{border-radius:2px;min-height:54px}.cell b{font-size:14px}
+.box{background:none;border:0;border-radius:0;padding:12px;margin:0;border-bottom:1px solid var(--line)}.box:last-of-type{border-bottom:0}
+.alloc{height:8px;border-radius:1px}
+.minitabs button{border-radius:3px}.minitabs button[aria-pressed=true]{background:var(--hd)}
+.prow{padding:8px 0}
+.asideTabs{border-radius:4px;background:var(--hd);border:1px solid var(--line);padding:2px;margin-bottom:10px}.asideTabs button{border-radius:3px;min-height:34px;font-size:13px}.asideTabs button[aria-selected=true]{background:var(--brand);color:#fff}
+.ans{padding:10px;margin:0;gap:6px}
+.an{border-radius:3px;background:var(--hd);border:1px solid var(--line);padding:10px 6px}.an b{font-family:Inter}
+.av{border-radius:4px;color:#000}
+#tips{padding:0 10px 4px}
+.bulle{border-radius:3px;background:var(--hd);font-size:13.5px}
+.news{padding:0 10px}.news li{border-radius:0;background:none;border-bottom:1px solid var(--line);margin:0;padding:9px 2px;font-size:13px}
+.news li i{border-radius:1px}
+.news .nt{display:block;font-weight:600;color:var(--ink);font-size:13.5px;margin-top:2px}
+.news .nb{margin:4px 0 0;color:var(--mute);font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news .nr{display:block;margin-top:4px;font-weight:600}
+.news .nr.u{color:var(--up)}.news .nr.d{color:var(--down)}
+#rank{padding:4px 12px}.rk .bar{border-radius:1px;height:4px}.rk.moi{margin:0 -12px;padding-inline:12px;background:rgb(47 129 247/.1)}
+nav.bas{background:var(--band)}
+.voile{background:rgb(0 0 0/.7)}
+.feuille{background:var(--card);border:1px solid var(--line);border-radius:6px 6px 0 0}
+@media(min-width:700px){.feuille{border-radius:6px}}
+.fh .cn b{font-size:18px}.fprix b{font-size:30px}
+.fermer{border-radius:4px;background:var(--hd)}
+#gDet{cursor:pointer;height:240px;background:#0a0b0e;border:1px solid var(--line);border-radius:3px}
+.stats div{border-radius:3px;background:var(--hd)}
+.side{border-radius:4px;background:var(--hd);border:1px solid var(--line)}.side button{border-radius:3px}
+.side button[aria-pressed=true][data-s=buy]{background:var(--brand)}
+.presets button{border-radius:3px;background:var(--hd);border:1px solid var(--line)}
+#bOk{border-radius:4px;letter-spacing:.01em}
+.debrief div{border-radius:3px;background:var(--hd)}
+.podium b{font-family:Inter}.podium i{border-radius:3px 3px 0 0;font-family:var(--mono)}
+.toast{border-radius:4px;background:var(--hd);color:var(--ink);border:1px solid var(--line);font:500 12.5px var(--mono);border-left:3px solid var(--brand)}
+.pied{border-color:var(--line)}
+.stats button{background:var(--hd);border:1px solid transparent;border-radius:3px;padding:8px 10px;font-size:12px;color:var(--mute);text-align:left;display:flex;flex-direction:column;gap:1px;cursor:pointer}
+.stats button.sel{border-color:var(--brand)}
+.stats button b{display:block;font:700 16px var(--mono);color:var(--ink)}
+.stats .sl{display:flex;justify-content:space-between;align-items:center}.stats .sl i{font-style:normal;font-size:10px;width:15px;height:15px;border-radius:99px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+.tg{font-style:normal;font-size:11.5px;font-weight:700;white-space:nowrap}.tg.g{color:var(--up)}.tg.r{color:var(--down)}.tg.a{color:var(--sun)}.tg.n{color:var(--mute)}
+#help{margin-top:8px;background:#0a0b0e;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:3px;padding:10px 12px;font-size:13px;color:var(--mute)}
+#help p{margin:4px 0 0;line-height:1.45}#help b{color:var(--ink)}
+.filtres{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;overflow:visible}
+.filtres #fAll{min-height:40px;padding:0 16px;border-radius:4px;background:var(--hd);border:1px solid var(--line);font-weight:600;font-size:14px}
+.filtres #fAll.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.filtres select{min-height:40px;font-size:14px;background:var(--hd);border-color:var(--line);font-weight:600}
+.filtres select.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.rtag{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:0}
+#accueil .band{padding:0 16px 32px}
+.hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;padding-top:8px}
+.hero h1{font-size:clamp(36px,6.4vw,64px);letter-spacing:-.035em}
+.hero p{font-size:16.5px;color:var(--mute);opacity:1}
+#demo{position:relative;min-height:300px;border-radius:8px;overflow:hidden;background:radial-gradient(120% 90% at 80% 20%,rgb(38 196 106/.10),transparent 60%),var(--card);border:1px solid var(--line)}
+.dtag{position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:10px;z-index:1;font:600 13px var(--mono);color:var(--ink)}
+.dtag .pill{font-size:14px}
+.live{display:flex;align-items:center;gap:7px}.live i{width:8px;height:8px;border-radius:99px;background:var(--up);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+#dChart{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dRing{animation:ring 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{from{transform:scale(.5);opacity:.5}to{transform:scale(1.8);opacity:0}}
+.actions3{margin-top:20px}
+.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mcard{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;flex-wrap:wrap}
+.mcard b{min-width:0}
+.mcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic b go" "ic s s" "ic l l";column-gap:14px;row-gap:4px}
+.mcard .ic{grid-area:ic;align-self:start}.mcard b{grid-area:b;font-size:17px}.mcard small{grid-area:s}.mcard .lvl{grid-area:l;margin-top:4px}.mcard .go{grid-area:go;color:var(--brand);font-weight:600;font-size:13.5px}
+.mcard:hover{border-color:var(--brand);background:rgb(47 129 247/.06)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}#demo{order:2;min-height:230px}.mgrid{grid-template-columns:1fr}}
+.jband{position:sticky;top:0;z-index:12;padding-bottom:0}
+.jband .tape{margin:0 -16px}
+.jtop{padding:8px 0 6px}
+.chips{padding:6px 0 8px}
+.chip{min-height:28px;padding:2px 9px 2px 3px}.chip .ic{width:22px;height:22px}
+.tape{height:26px}
+@media(max-width:760px){
+ .kpi{flex-wrap:nowrap;align-items:center;gap:10px}
+ .kpi>div>span{display:none}
+ .kpi .grand b{font-size:19px}.kpi>div{min-width:auto;flex:none}
+ .kpi .pill{font-size:12.5px;padding:2px 6px}
+ .horloge{gap:6px}.horloge b{font-size:17px}.horloge small{font-size:10.5px}
+ .horloge button{min-width:32px;min-height:32px;width:32px;height:32px;padding:0}
+ .horloge .finBtn{width:28px;height:28px;min-width:28px;min-height:28px}
+}
+</style>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const DEPART=100000,F=.001,NT=180,DIVT=[45,90,135,180];
+
+// ---------- textes ----------
+const LANGS=['fr','es','en','it'];
+const L={
+fr:{e_hot:"Surachat",e_cold:"Survente",e_neu:"Neutre",e_exp:"Chère",e_cheap:"Bon marché",e_fair:"Correcte",e_dhi:"Élevé",e_dmid:"Modéré",e_dlo:"Faible",e_dnone:"Aucun",e_above:"Au-dessus",e_below:"En dessous",e_stretch:"Étirée",e_sunk:"Décrochée",e_vlo:"Calme",e_vmid:"Moyenne",e_vhi:"Forte",e_def:"Défensive",e_mkt:"Comme le marché",e_agg:"Agressive",e_sec:"Moyenne du secteur : {v}",e_tap:"Touchez un indicateur pour savoir ce qu'il signifie.",sLoss:"Tri : plus forte baisse",demoT:"Indice des 10 secteurs · démo",live:"En direct",wl:"Watchlist",last:"Dernier",chg:"Var.",playM:"Jouer",realized:"Réalisé",closedPos:"Clôturée",agoS:"il y a {n} s",agoM:"il y a {n} min",chC:"Bougies",chL:"Ligne + tendance",chTr:"Tendance",chMa:"Moy. 10",chTap:"toucher pour changer",endBtn:"Terminer",cfT:"Terminer la partie ?",cfSolo:"La séance s'arrête maintenant et vous verrez votre bilan.",cfMulti:"Vous quittez la séance. Vos positions sont gardées : revenez quand vous voulez avec le code.",cfHost:"Vous êtes l'hôte : vous pouvez clôturer la séance pour tout le monde, ou seulement partir.",endNow:"Terminer et voir le bilan",leave:"Quitter la partie",closeAll:"Clôturer pour tout le monde",cancel:"Continuer à jouer",heroT1:"Achetez bas.",heroT2:"Vendez haut.",heroP:"Des cours qui bougent toutes les quelques secondes, des dépêches qui secouent tout et des conseillers pas toujours fiables. Entraînez-vous seul ou affrontez vos amis.",solo:"Jouer seul",soloD:"Entraînement contre 3 robots, avec pause et bilan.",create:"Créer une partie",createD:"Choisissez le mode, partagez le code.",join:"Rejoindre",joinD:"Entrez le code d'un ami.",pseudo:"Votre pseudo",code:"Code de la partie",mode:"Mode",duree:"Durée",start:"Lancer la partie",go:"Entrer en séance",back:"Retour",m_amateur:"Amateur",m_amateurD:"10 secteurs : énergie, tech, santé… L'idéal pour débuter.",m_medium:"Intermédiaire",m_mediumD:"5 secteurs dans 4 régions : la tech en Chine, l'énergie en Europe… avec filtres.",m_expert:"Expert",m_expertD:"24 sociétés, taux, pétrole, RSI, PER, dividendes et vente à découvert.",m_funny:"Délirant",m_funnyD:"Sociétés absurdes et clichés de pays. Pour rire, pas pour apprendre.",d15:"Éclair · 15 min",d30:"Courte · 30 min",d60:"Classique · 1 h",dbOff:"Multijoueur indisponible ici (connexion à Claude requise). Le mode solo fonctionne.",dbWait:"Connexion au serveur de parties…",dbOn:"Multijoueur prêt : créez une partie et partagez le code.",lobby:"Salle d'attente",lobbyP:"Envoyez ce code à vos amis. L'hôte lance quand tout le monde est là.",copy:"Copier",copied:"Copié",host:"hôte",you:"vous",open:"Ouvrir la séance",waitHost:"En attente de l'hôte…",quit:"Quitter",tMarket:"Marché",tPf:"Portefeuille",tTips:"Spéculateurs",tRank:"Classement",tNews:"Dépêches",total:"Valeur totale",cash:"Liquidités",invested:"Investi",pnl:"Gain / perte",opening:"Ouverture {s} s",closed:"Clôture",paused:"En pause",buy:"Acheter",sell:"Vendre",short:"Vendre à découvert",amount:"Montant",qty:"{q} parts",held:"Détenu",avg:"Prix moyen",since:"Depuis l'ouverture",fees:"frais 0,1 %",done:"{side} : {q} × {n} à {p}",noPos:"Aucune position. Touchez un actif pour investir.",alloc:"Répartition",bySector:"Secteur",byRegion:"Région",record:"{ok}/{n} justes",right:"Juste",wrong:"Raté",pending:"À suivre",noTips:"Les conseillers observent le marché…",noNews:"Pas encore de dépêche.",value:"Valeur",endT:"Séance close",win:"Vous remportez la séance !",place:"Vous terminez {r}e sur {n}",vsIdx:"Face au marché",trades:"Ordres passés",best:"Meilleur actif",worst:"Pire actif",tipsAcc:"Conseiller le plus fiable",again:"Retour au menu",macro_rate:"Taux directeur",macro_infl:"Inflation",macro_oil:"Pétrole",macro_fx:"EUR/USD",rsi:"RSI 14",per:"PER",div:"Rendement",beta:"Bêta",ma:"vs moy. 20",vol:"Volatilité",all:"Tout",sChg:"Tri : plus forte hausse",sName:"Tri : nom",sRsi:"Tri : RSI",sPer:"Tri : PER",bot1:"Le Bunker",bot2:"La Fusée",bot3:"Le Rebelle",bot1d:"achète et ne bouge plus",bot2d:"suit la tendance",bot3d:"toujours à contre-courant",an1:"Analyste senior",an2:"Trader",an3:"Forum boursier",dividend:"Dividendes reçus : {v}",shortNote:"Découvert limité à 50 % de votre valeur totale.",errName:"Choisissez un pseudo.",errCode:"Aucune partie avec ce code.",errCode6:"Le code fait 6 caractères.",errConn:"Connexion impossible, réessayez.",mktLabel:"le marché",oilLabel:"le pétrole",none:"Aucune position pour l'instant",ago:"il y a {n} ticks",now:"à l'instant",virt:"Crédits virtuels uniquement : aucun argent réel n'est en jeu.",modes:"Quatre façons de jouer",soloT:"Partie en solo",createT:"Nouvelle partie",joinT:"Rejoindre une partie",max:"Max",cover:"Racheter",pl:"+/− latent",nothing:"Rien à vendre",cash2:"Liquidités",soloCode:"Entraînement"},
+es:{e_hot:"Sobrecompra",e_cold:"Sobreventa",e_neu:"Neutro",e_exp:"Cara",e_cheap:"Barata",e_fair:"Justa",e_dhi:"Alto",e_dmid:"Moderado",e_dlo:"Bajo",e_dnone:"No paga",e_above:"Por encima",e_below:"Por debajo",e_stretch:"Estirada",e_sunk:"Hundida",e_vlo:"Baja",e_vmid:"Media",e_vhi:"Alta",e_def:"Defensiva",e_mkt:"Como el mercado",e_agg:"Agresiva",e_sec:"Media del sector: {v}",e_tap:"Toca un indicador para ver qué significa.",sLoss:"Orden: mayor pérdida",demoT:"Índice de 10 sectores · demo",live:"En vivo",wl:"Watchlist",last:"Último",chg:"Var.",playM:"Jugar",realized:"Realizado",closedPos:"Cerrada",agoS:"hace {n} s",agoM:"hace {n} min",chC:"Velas",chL:"Línea + tendencia",chTr:"Tendencia",chMa:"Media 10",chTap:"toca para cambiar",endBtn:"Terminar",cfT:"¿Terminar la partida?",cfSolo:"La sesión se detiene ahora y verás tu balance.",cfMulti:"Sales de la sesión. Tus posiciones se guardan: vuelve cuando quieras con el código.",cfHost:"Eres el anfitrión: puedes cerrar la sesión para todos o solo salir.",endNow:"Terminar y ver el balance",leave:"Salir de la partida",closeAll:"Cerrar para todos",cancel:"Seguir jugando",heroT1:"Compra barato.",heroT2:"Vende caro.",heroP:"Precios que cambian cada pocos segundos, noticias que lo sacuden todo y asesores no siempre fiables. Entrénate solo o desafía a tus amigos.",solo:"Jugar solo",soloD:"Entrenamiento contra 3 robots, con pausa y balance final.",create:"Crear partida",createD:"Elige el modo y comparte el código.",join:"Unirse",joinD:"Introduce el código de un amigo.",pseudo:"Tu apodo",code:"Código de la partida",mode:"Modo",duree:"Duración",start:"Empezar la partida",go:"Entrar",back:"Volver",m_amateur:"Principiante",m_amateurD:"10 sectores: energía, tecnología, salud… Ideal para empezar.",m_medium:"Intermedio",m_mediumD:"5 sectores en 4 regiones: tecnología en China, energía en Europa… con filtros.",m_expert:"Experto",m_expertD:"24 empresas, tipos de interés, petróleo, RSI, PER, dividendos y venta en corto.",m_funny:"Disparatado",m_funnyD:"Empresas absurdas y clichés de países. Para reírse, no para aprender.",d15:"Relámpago · 15 min",d30:"Corta · 30 min",d60:"Clásica · 1 h",dbOff:"Multijugador no disponible aquí (hace falta sesión en Claude). El modo solo funciona.",dbWait:"Conectando al servidor de partidas…",dbOn:"Multijugador listo: crea una partida y comparte el código.",lobby:"Sala de espera",lobbyP:"Envía este código a tus amigos. El anfitrión empieza cuando estén todos.",copy:"Copiar",copied:"Copiado",host:"anfitrión",you:"tú",open:"Abrir la sesión",waitHost:"Esperando al anfitrión…",quit:"Salir",tMarket:"Mercado",tPf:"Cartera",tTips:"Especuladores",tRank:"Ranking",tNews:"Noticias",total:"Valor total",cash:"Efectivo",invested:"Invertido",pnl:"Ganancia / pérdida",opening:"Apertura {s} s",closed:"Cierre",paused:"En pausa",buy:"Comprar",sell:"Vender",short:"Vender en corto",amount:"Importe",qty:"{q} acciones",held:"En cartera",avg:"Precio medio",since:"Desde la apertura",fees:"comisión 0,1 %",done:"{side}: {q} × {n} a {p}",noPos:"Sin posiciones. Toca un activo para invertir.",alloc:"Reparto",bySector:"Sector",byRegion:"Región",record:"{ok}/{n} aciertos",right:"Acertó",wrong:"Falló",pending:"Por ver",noTips:"Los asesores observan el mercado…",noNews:"Aún no hay noticias.",value:"Valor",endT:"Sesión cerrada",win:"¡Ganas la sesión!",place:"Terminas {r}º de {n}",vsIdx:"Frente al mercado",trades:"Órdenes",best:"Mejor activo",worst:"Peor activo",tipsAcc:"Asesor más fiable",again:"Volver al menú",macro_rate:"Tipo de interés",macro_infl:"Inflación",macro_oil:"Petróleo",macro_fx:"EUR/USD",rsi:"RSI 14",per:"PER",div:"Dividendo",beta:"Beta",ma:"vs media 20",vol:"Volatilidad",all:"Todo",sChg:"Orden: mayor ganancia",sName:"Orden: nombre",sRsi:"Orden: RSI",sPer:"Orden: PER",bot1:"El Búnker",bot2:"El Cohete",bot3:"El Rebelde",bot1d:"compra y no se mueve",bot2d:"sigue la tendencia",bot3d:"siempre a contracorriente",an1:"Analista sénior",an2:"Trader",an3:"Foro bursátil",dividend:"Dividendos cobrados: {v}",shortNote:"El corto está limitado al 50 % de tu valor total.",errName:"Elige un apodo.",errCode:"No existe una partida con ese código.",errCode6:"El código tiene 6 caracteres.",errConn:"No se pudo conectar, inténtalo de nuevo.",mktLabel:"el mercado",oilLabel:"el petróleo",none:"Aún sin posiciones",ago:"hace {n} ticks",now:"ahora",virt:"Solo créditos virtuales: no hay dinero real en juego.",modes:"Cuatro formas de jugar",soloT:"Partida en solitario",createT:"Nueva partida",joinT:"Unirse a una partida",max:"Máx.",cover:"Recomprar",pl:"+/− latente",nothing:"Nada que vender",cash2:"Efectivo",soloCode:"Entrenamiento"},
+en:{e_hot:"Overbought",e_cold:"Oversold",e_neu:"Neutral",e_exp:"Expensive",e_cheap:"Cheap",e_fair:"Fair",e_dhi:"High",e_dmid:"Moderate",e_dlo:"Low",e_dnone:"None",e_above:"Above",e_below:"Below",e_stretch:"Stretched",e_sunk:"Sunk",e_vlo:"Low",e_vmid:"Medium",e_vhi:"High",e_def:"Defensive",e_mkt:"Like the market",e_agg:"Aggressive",e_sec:"Sector average: {v}",e_tap:"Tap an indicator to see what it means.",sLoss:"Sort: top losers",demoT:"10-sector index · demo",live:"Live",wl:"Watchlist",last:"Last",chg:"Chg",playM:"Play",realized:"Realised",closedPos:"Closed",agoS:"{n} s ago",agoM:"{n} min ago",chC:"Candles",chL:"Line + trend",chTr:"Trend",chMa:"10 avg",chTap:"tap to switch",endBtn:"End",cfT:"End the game?",cfSolo:"The session stops now and you'll see your debrief.",cfMulti:"You leave the session. Your positions are kept: come back any time with the code.",cfHost:"You're the host: you can close the session for everyone, or just leave.",endNow:"End and see my debrief",leave:"Leave the game",closeAll:"Close for everyone",cancel:"Keep playing",heroT1:"Buy low.",heroT2:"Sell high.",heroP:"Prices that move every few seconds, headlines that shake everything and advisers you can't always trust. Train alone or take on your friends.",solo:"Play solo",soloD:"Practice against 3 bots, with pause and a debrief.",create:"Create a game",createD:"Pick a mode, share the code.",join:"Join",joinD:"Enter a friend's code.",pseudo:"Your nickname",code:"Game code",mode:"Mode",duree:"Length",start:"Start the game",go:"Enter",back:"Back",m_amateur:"Beginner",m_amateurD:"10 sectors: energy, tech, health… The best way to start.",m_medium:"Intermediate",m_mediumD:"5 sectors across 4 regions: tech in China, energy in Europe… with filters.",m_expert:"Expert",m_expertD:"24 companies, interest rates, oil, RSI, P/E, dividends and short selling.",m_funny:"Silly",m_funnyD:"Absurd companies and country clichés. For laughs, not for learning.",d15:"Blitz · 15 min",d30:"Short · 30 min",d60:"Classic · 1 h",dbOff:"Multiplayer isn't available here (you need to be signed in to Claude). Solo mode works.",dbWait:"Connecting to the game server…",dbOn:"Multiplayer ready: create a game and share the code.",lobby:"Waiting room",lobbyP:"Send this code to your friends. The host starts when everyone is in.",copy:"Copy",copied:"Copied",host:"host",you:"you",open:"Open the session",waitHost:"Waiting for the host…",quit:"Leave",tMarket:"Market",tPf:"Portfolio",tTips:"Speculators",tRank:"Ranking",tNews:"News",total:"Total value",cash:"Cash",invested:"Invested",pnl:"Gain / loss",opening:"Opening {s} s",closed:"Closed",paused:"Paused",buy:"Buy",sell:"Sell",short:"Sell short",amount:"Amount",qty:"{q} shares",held:"Held",avg:"Average price",since:"Since open",fees:"0.1 % fee",done:"{side}: {q} × {n} at {p}",noPos:"No positions yet. Tap an asset to invest.",alloc:"Allocation",bySector:"Sector",byRegion:"Region",record:"{ok}/{n} right",right:"Right",wrong:"Wrong",pending:"Pending",noTips:"The advisers are watching the market…",noNews:"No news yet.",value:"Value",endT:"Session closed",win:"You win the session!",place:"You finish #{r} of {n}",vsIdx:"Versus the market",trades:"Orders",best:"Best asset",worst:"Worst asset",tipsAcc:"Most reliable adviser",again:"Back to menu",macro_rate:"Policy rate",macro_infl:"Inflation",macro_oil:"Oil",macro_fx:"EUR/USD",rsi:"RSI 14",per:"P/E",div:"Yield",beta:"Beta",ma:"vs 20 avg",vol:"Volatility",all:"All",sChg:"Sort: top gainers",sName:"Sort: name",sRsi:"Sort: RSI",sPer:"Sort: P/E",bot1:"The Bunker",bot2:"The Rocket",bot3:"The Rebel",bot1d:"buys and never moves",bot2d:"rides the trend",bot3d:"always against the crowd",an1:"Senior analyst",an2:"Trader",an3:"Stock forum",dividend:"Dividends received: {v}",shortNote:"Shorts are capped at 50 % of your total value.",errName:"Pick a nickname.",errCode:"No game with that code.",errCode6:"The code has 6 characters.",errConn:"Couldn't connect, try again.",mktLabel:"the market",oilLabel:"oil",none:"No positions yet",ago:"{n} ticks ago",now:"just now",virt:"Virtual credits only: no real money involved.",modes:"Four ways to play",soloT:"Solo game",createT:"New game",joinT:"Join a game",max:"Max",cover:"Buy back",pl:"Unrealised +/−",nothing:"Nothing to sell",cash2:"Cash",soloCode:"Practice"},
+it:{e_hot:"Ipercomprato",e_cold:"Ipervenduto",e_neu:"Neutro",e_exp:"Cara",e_cheap:"Economica",e_fair:"Giusta",e_dhi:"Alto",e_dmid:"Moderato",e_dlo:"Basso",e_dnone:"Nessuno",e_above:"Sopra",e_below:"Sotto",e_stretch:"Tirata",e_sunk:"Affondata",e_vlo:"Bassa",e_vmid:"Media",e_vhi:"Alta",e_def:"Difensiva",e_mkt:"Come il mercato",e_agg:"Aggressiva",e_sec:"Media del settore: {v}",e_tap:"Tocca un indicatore per sapere cosa significa.",sLoss:"Ordina: maggior ribasso",demoT:"Indice dei 10 settori · demo",live:"Live",wl:"Watchlist",last:"Ultimo",chg:"Var.",playM:"Gioca",realized:"Realizzato",closedPos:"Chiusa",agoS:"{n} s fa",agoM:"{n} min fa",chC:"Candele",chL:"Linea + tendenza",chTr:"Tendenza",chMa:"Media 10",chTap:"tocca per cambiare",endBtn:"Termina",cfT:"Terminare la partita?",cfSolo:"La seduta si ferma ora e vedrai il tuo bilancio.",cfMulti:"Esci dalla seduta. Le tue posizioni restano salvate: torna quando vuoi con il codice.",cfHost:"Sei l'host: puoi chiudere la seduta per tutti o solo uscire.",endNow:"Termina e vedi il bilancio",leave:"Esci dalla partita",closeAll:"Chiudi per tutti",cancel:"Continua a giocare",heroT1:"Compra basso.",heroT2:"Vendi alto.",heroP:"Prezzi che si muovono ogni pochi secondi, notizie che scuotono tutto e consulenti non sempre affidabili. Allenati da solo o sfida i tuoi amici.",solo:"Gioca da solo",soloD:"Allenamento contro 3 robot, con pausa e bilancio finale.",create:"Crea una partita",createD:"Scegli la modalità e condividi il codice.",join:"Partecipa",joinD:"Inserisci il codice di un amico.",pseudo:"Il tuo nickname",code:"Codice partita",mode:"Modalità",duree:"Durata",start:"Inizia la partita",go:"Entra",back:"Indietro",m_amateur:"Principiante",m_amateurD:"10 settori: energia, tech, salute… L'ideale per iniziare.",m_medium:"Intermedio",m_mediumD:"5 settori in 4 regioni: tech in Cina, energia in Europa… con filtri.",m_expert:"Esperto",m_expertD:"24 società, tassi, petrolio, RSI, P/E, dividendi e vendita allo scoperto.",m_funny:"Folle",m_funnyD:"Società assurde e cliché sui paesi. Per ridere, non per imparare.",d15:"Lampo · 15 min",d30:"Breve · 30 min",d60:"Classica · 1 h",dbOff:"Multigiocatore non disponibile qui (serve l'accesso a Claude). La modalità singola funziona.",dbWait:"Connessione al server delle partite…",dbOn:"Multigiocatore pronto: crea una partita e condividi il codice.",lobby:"Sala d'attesa",lobbyP:"Invia questo codice ai tuoi amici. L'host avvia quando ci sono tutti.",copy:"Copia",copied:"Copiato",host:"host",you:"tu",open:"Apri la seduta",waitHost:"In attesa dell'host…",quit:"Esci",tMarket:"Mercato",tPf:"Portafoglio",tTips:"Speculatori",tRank:"Classifica",tNews:"Notizie",total:"Valore totale",cash:"Liquidità",invested:"Investito",pnl:"Guadagno / perdita",opening:"Apertura {s} s",closed:"Chiusura",paused:"In pausa",buy:"Compra",sell:"Vendi",short:"Vendi allo scoperto",amount:"Importo",qty:"{q} azioni",held:"In portafoglio",avg:"Prezzo medio",since:"Dall'apertura",fees:"commissione 0,1 %",done:"{side}: {q} × {n} a {p}",noPos:"Nessuna posizione. Tocca un titolo per investire.",alloc:"Ripartizione",bySector:"Settore",byRegion:"Regione",record:"{ok}/{n} giusti",right:"Giusto",wrong:"Sbagliato",pending:"Da vedere",noTips:"I consulenti osservano il mercato…",noNews:"Ancora nessuna notizia.",value:"Valore",endT:"Seduta chiusa",win:"Hai vinto la seduta!",place:"Finisci {r}º su {n}",vsIdx:"Rispetto al mercato",trades:"Ordini",best:"Titolo migliore",worst:"Titolo peggiore",tipsAcc:"Consulente più affidabile",again:"Torna al menu",macro_rate:"Tasso di riferimento",macro_infl:"Inflazione",macro_oil:"Petrolio",macro_fx:"EUR/USD",rsi:"RSI 14",per:"P/E",div:"Rendimento",beta:"Beta",ma:"vs media 20",vol:"Volatilità",all:"Tutto",sChg:"Ordina: maggior rialzo",sName:"Ordina: nome",sRsi:"Ordina: RSI",sPer:"Ordina: P/E",bot1:"Il Bunker",bot2:"Il Razzo",bot3:"Il Ribelle",bot1d:"compra e non si muove",bot2d:"segue la tendenza",bot3d:"sempre controcorrente",an1:"Analista senior",an2:"Trader",an3:"Forum di borsa",dividend:"Dividendi incassati: {v}",shortNote:"Lo scoperto è limitato al 50 % del tuo valore totale.",errName:"Scegli un nickname.",errCode:"Nessuna partita con questo codice.",errCode6:"Il codice ha 6 caratteri.",errConn:"Connessione non riuscita, riprova.",mktLabel:"il mercato",oilLabel:"il petrolio",none:"Ancora nessuna posizione",ago:"{n} tick fa",now:"adesso",virt:"Solo crediti virtuali: nessun denaro reale in gioco.",modes:"Quattro modi di giocare",soloT:"Partita in solitario",createT:"Nuova partita",joinT:"Partecipa a una partita",max:"Max",cover:"Ricompra",pl:"+/− latente",nothing:"Niente da vendere",cash2:"Liquidità",soloCode:"Allenamento"}};
+const SECK=['energy','tech','health','food','bank','industry','transport','luxury','telecom','realestate'];
+const SECL={fr:['Énergie','Tech','Santé','Alimentation','Banque','Industrie','Transport','Luxe','Télécoms','Immobilier'],es:['Energía','Tecnología','Salud','Alimentación','Banca','Industria','Transporte','Lujo','Telecom','Inmobiliario'],en:['Energy','Tech','Health','Food','Banking','Industry','Transport','Luxury','Telecom','Real estate'],it:['Energia','Tecnologia','Salute','Alimentare','Banche','Industria','Trasporti','Lusso','Telecom','Immobiliare']};
+const SECD={fr:['Électricité, pétrole, renouvelables','Logiciels, puces, internet','Médicaments, hôpitaux, biotech','Agroalimentaire, boissons, distribution','Banques et assurances','Usines, robots, BTP','Avions, trains, logistique','Mode, montres, joaillerie','Mobile, fibre, satellites','Logements, bureaux, foncières'],es:['Electricidad, petróleo, renovables','Software, chips, internet','Medicamentos, hospitales, biotecnología','Alimentos, bebidas, supermercados','Bancos y seguros','Fábricas, robots, construcción','Aviones, trenes, logística','Moda, relojes, joyería','Móvil, fibra, satélites','Viviendas, oficinas, promotoras'],en:['Electricity, oil, renewables','Software, chips, internet','Drugs, hospitals, biotech','Food, drinks, retail','Banks and insurers','Factories, robots, construction','Planes, trains, logistics','Fashion, watches, jewellery','Mobile, fibre, satellites','Homes, offices, property firms'],it:['Elettricità, petrolio, rinnovabili','Software, chip, internet','Farmaci, ospedali, biotech','Alimentari, bevande, distribuzione','Banche e assicurazioni','Fabbriche, robot, edilizia','Aerei, treni, logistica','Moda, orologi, gioielli','Mobile, fibra, satelliti','Case, uffici, immobiliari']};
+const REGK=['eu','us','cn','latam'];
+const REGL={fr:['Europe','États-Unis','Chine','Amérique latine'],es:['Europa','Estados Unidos','China','Latinoamérica'],en:['Europe','United States','China','Latin America'],it:['Europa','Stati Uniti','Cina','America Latina']};
+const NEWS={
+fr:{asset:[["{x} : résultats record","{x} : contrat géant signé","{x} : rumeur de rachat"],["{x} : résultats décevants","{x} : enquête ouverte","{x} : le PDG démissionne"]],sec:[["{x} : demande record","{x} : nouvelles subventions","{x} : une innovation change la donne"],["{x} : réglementation plus sévère","{x} : pénurie de matières premières","{x} : les analystes dégradent le secteur"]],reg:[["{x} : croissance plus forte que prévu","{x} : plan de relance massif","{x} : les investisseurs affluent"],["{x} : la croissance cale","{x} : tensions politiques","{x} : la monnaie dévisse"]],mkt:[["La banque centrale baisse ses taux","Accord commercial historique","L'inflation recule plus que prévu"],["Crainte de récession sur les marchés","Krach éclair à l'ouverture","Hausse surprise des taux"]],oil:[["Le baril s'envole"],["Le baril s'effondre"]],fun:[["{x} signe un partenariat avec un chat influenceur","Le PDG de {x} a retrouvé le mot de passe du Wi-Fi","Des pigeons valident le nouveau produit de {x}","Un touriste perdu déclare {x} trésor national"],["Le PDG de {x} répond à tous sur 40 000 e-mails","Le siège de {x} envahi par des oies","{x} lance son produit en Comic Sans par erreur","{x} a perdu les clés de l'entreprise dans le canapé"]],funm:[["Des extraterrestres annoncent investir sur Terre"],["Quelqu'un a débranché la Bourse pour charger son téléphone"]]},
+es:{asset:[["{x}: resultados récord","{x}: firma un contrato gigante","{x}: rumores de compra"],["{x}: resultados decepcionantes","{x}: abren una investigación","{x}: dimite el consejero delegado"]],sec:[["{x}: demanda récord","{x}: nuevas subvenciones","{x}: una innovación lo cambia todo"],["{x}: regulación más dura","{x}: escasez de materias primas","{x}: los analistas rebajan el sector"]],reg:[["{x}: crece más de lo previsto","{x}: gran plan de estímulo","{x}: llegan los inversores"],["{x}: se frena el crecimiento","{x}: tensiones políticas","{x}: la moneda se desploma"]],mkt:[["El banco central baja los tipos","Acuerdo comercial histórico","La inflación baja más de lo previsto"],["Miedo a una recesión","Desplome relámpago en la apertura","Subida sorpresa de los tipos"]],oil:[["El barril se dispara"],["El barril se hunde"]],fun:[["{x} firma con un gato influencer","El CEO de {x} encontró la contraseña del wifi","Unas palomas aprueban el nuevo producto de {x}","Un turista perdido declara {x} tesoro nacional"],["El CEO de {x} responde a todos en 40 000 correos","Unos gansos invaden la sede de {x}","{x} lanza su producto en Comic Sans por error","{x} perdió las llaves de la empresa en el sofá"]],funm:[["Unos extraterrestres anuncian que invierten en la Tierra"],["Alguien desenchufó la Bolsa para cargar el móvil"]]},
+en:{asset:[["{x}: record results","{x}: lands a giant contract","{x}: takeover rumours"],["{x}: disappointing results","{x}: investigation opened","{x}: CEO resigns"]],sec:[["{x}: record demand","{x}: new subsidies","{x}: a breakthrough changes the game"],["{x}: tougher regulation","{x}: raw material shortage","{x}: analysts downgrade the sector"]],reg:[["{x}: growth beats forecasts","{x}: huge stimulus plan","{x}: investors pile in"],["{x}: growth stalls","{x}: political tension","{x}: currency slumps"]],mkt:[["Central bank cuts rates","Historic trade deal signed","Inflation falls faster than expected"],["Recession fears grip markets","Flash crash at the open","Surprise rate hike"]],oil:[["Oil price soars"],["Oil price collapses"]],fun:[["{x} signs a deal with a cat influencer","{x}'s CEO finally found the Wi-Fi password","Pigeons approve {x}'s new product","A lost tourist declares {x} a national treasure"],["{x}'s CEO hits reply-all on 40,000 emails","Geese invade {x}'s headquarters","{x} launches its product in Comic Sans by mistake","{x} lost the company keys in the sofa"]],funm:[["Aliens announce they're investing in Earth"],["Someone unplugged the stock exchange to charge a phone"]]},
+it:{asset:[["{x}: risultati record","{x}: firmato un contratto gigante","{x}: voci di acquisizione"],["{x}: risultati deludenti","{x}: aperta un'indagine","{x}: si dimette l'amministratore delegato"]],sec:[["{x}: domanda record","{x}: nuovi incentivi","{x}: un'innovazione cambia le regole"],["{x}: regole più severe","{x}: carenza di materie prime","{x}: gli analisti declassano il settore"]],reg:[["{x}: crescita oltre le attese","{x}: maxi piano di rilancio","{x}: arrivano gli investitori"],["{x}: la crescita frena","{x}: tensioni politiche","{x}: la valuta crolla"]],mkt:[["La banca centrale taglia i tassi","Accordo commerciale storico","L'inflazione cala più del previsto"],["Timori di recessione sui mercati","Crollo lampo all'apertura","Rialzo a sorpresa dei tassi"]],oil:[["Il barile vola"],["Il barile crolla"]],fun:[["{x} firma con un gatto influencer","Il CEO di {x} ha ritrovato la password del Wi-Fi","I piccioni approvano il nuovo prodotto di {x}","Un turista sperduto dichiara {x} tesoro nazionale"],["Il CEO di {x} risponde a tutti su 40.000 email","Le oche invadono la sede di {x}","{x} lancia il prodotto in Comic Sans per errore","{x} ha perso le chiavi dell'azienda nel divano"]],funm:[["Gli alieni annunciano di investire sulla Terra"],["Qualcuno ha staccato la Borsa per caricare il telefono"]]}};
+const BODY={"fr": {"asset": [["La direction de {x} a dévoilé des chiffres au-dessus des attentes et relève ses objectifs. Plusieurs analystes revoient leur cible à la hausse.", "Selon nos informations, {x} serait courtisée par un grand groupe. Les volumes s'envolent depuis l'ouverture."], ["{x} a présenté des comptes en net recul et prévient que les prochains mois seront difficiles. Les vendeurs ont pris la main.", "Une affaire interne fragilise {x}. Les investisseurs s'inquiètent pour la gouvernance et allègent leurs positions."]], "sec": [["Les commandes se multiplient dans le secteur {x}, porté par une demande plus forte que prévu. Les gérants renforcent leur exposition.", "Un nouveau plan public va soutenir le secteur {x} pendant plusieurs années. Les valeurs concernées en profitent largement."], ["Le régulateur durcit le ton face au secteur {x}, avec de nouvelles contraintes coûteuses. Les marges pourraient en souffrir.", "Coûts en hausse et carnets de commandes en baisse : le secteur {x} traverse un trou d'air."]], "reg": [["{x} — Les derniers indicateurs surprennent agréablement : consommation et industrie accélèrent. Les capitaux affluent.", "{x} — Les autorités annoncent des mesures de soutien massives. Les marchés locaux saluent la nouvelle."], ["{x} — La croissance ralentit plus vite que prévu et la confiance recule. Les investisseurs étrangers se retirent.", "{x} — Des tensions politiques font planer le doute sur les réformes. La monnaie locale décroche."]], "mkt": [["Bonne nouvelle pour l'ensemble de la cote : le climat s'améliore et l'appétit pour le risque revient. La plupart des valeurs progressent."], ["Vent de panique sur les marchés : les investisseurs se réfugient dans les liquidités. Peu de valeurs échappent à la baisse."]], "oil": [["Tensions sur l'offre : le baril grimpe nettement. Les pétrolières en profitent, les transporteurs grimacent."], ["Surplus de production : le prix du baril recule fortement. Bonne nouvelle pour l'aérien, moins pour l'énergie."]], "fun": [["Personne ne comprend vraiment pourquoi, mais l'action {x} s'arrache. Un analyste parle d'un « moment historique », un autre d'un « malentendu »."], ["Chez {x}, la cellule de crise est réunie depuis ce matin, sans café. Les actionnaires, eux, n'ont pas attendu pour vendre."]], "funm": [["Les marchés exultent, même si personne n'a vérifié la source. L'euphorie gagne toutes les valeurs."], ["Pendant de longues minutes, plus aucun ordre ne passait. Quand la Bourse est revenue, tout avait baissé."]], "react": "Réaction : {v} sur les titres concernés"}, "es": {"asset": [["La dirección de {x} presentó cifras por encima de lo esperado y eleva sus objetivos. Varios analistas suben su precio objetivo.", "Según varias fuentes, un gran grupo estaría interesado en comprar {x}. El volumen se dispara desde la apertura."], ["{x} presentó cuentas a la baja y advierte de meses difíciles. Los vendedores toman el control.", "Un problema interno debilita a {x}. A los inversores les preocupa la gestión y reducen posiciones."]], "sec": [["Los pedidos se multiplican en el sector {x}, impulsado por una demanda mayor de lo previsto. Los gestores aumentan su exposición.", "Un nuevo plan público apoyará al sector {x} durante varios años. Las empresas afectadas lo celebran en bolsa."], ["El regulador endurece el tono con el sector {x} y le impone nuevas exigencias costosas. Los márgenes podrían resentirse.", "Costes al alza y menos pedidos: el sector {x} atraviesa un bache."]], "reg": [["{x} — Los últimos indicadores sorprenden para bien: consumo e industria aceleran. Llegan capitales.", "{x} — Las autoridades anuncian fuertes medidas de apoyo. Los mercados locales celebran la noticia."], ["{x} — El crecimiento se frena más rápido de lo previsto y cae la confianza. Los inversores extranjeros se retiran.", "{x} — Las tensiones políticas ponen en duda las reformas. La moneda local se desploma."]], "mkt": [["Buenas noticias para toda la bolsa: mejora el clima y vuelve el apetito por el riesgo. La mayoría de los valores sube."], ["Pánico en los mercados: los inversores se refugian en efectivo. Pocos valores escapan a la caída."]], "oil": [["Tensión en la oferta: el barril sube con fuerza. Ganan las petroleras, sufren las de transporte."], ["Exceso de producción: el barril cae con fuerza. Buena noticia para las aerolíneas, no tanto para la energía."]], "fun": [["Nadie entiende muy bien por qué, pero todos quieren acciones de {x}. Un analista habla de un «momento histórico», otro de un «malentendido»."], ["En {x} el comité de crisis está reunido desde la mañana, sin café. Los accionistas no esperaron para vender."]], "funm": [["Los mercados celebran, aunque nadie verificó la fuente. La euforia alcanza a todos los valores."], ["Durante largos minutos no pasó ninguna orden. Cuando la Bolsa volvió, todo había bajado."]], "react": "Reacción: {v} en los valores afectados"}, "en": {"asset": [["{x}'s management posted numbers above expectations and raised its targets. Several analysts lifted their price targets.", "Sources say a major group is circling {x}. Volume has exploded since the open."], ["{x} reported falling earnings and warned of tough months ahead. Sellers are in control.", "An internal affair is weighing on {x}. Investors worry about governance and are trimming positions."]], "sec": [["Orders are piling up in {x}, driven by stronger-than-expected demand. Fund managers are adding exposure.", "A new public plan will support {x} for years. Stocks in the sector are rallying."], ["Regulators are getting tough on {x}, with costly new rules. Margins could take a hit.", "Rising costs and shrinking order books: {x} hits an air pocket."]], "reg": [["{x} — The latest data beat forecasts as spending and industry pick up. Capital is flowing in.", "{x} — Authorities announce massive support measures. Local markets cheer."], ["{x} — Growth is slowing faster than expected and confidence is falling. Foreign investors are pulling out.", "{x} — Political tension casts doubt on reforms. The local currency slides."]], "mkt": [["Good news across the board: sentiment improves and risk appetite returns. Most stocks are rising."], ["Panic on the markets: investors run to cash. Few stocks escape the drop."]], "oil": [["Supply worries send crude sharply higher. Oil producers gain, transport stocks wince."], ["A production glut sends crude tumbling. Good news for airlines, less so for energy."]], "fun": [["Nobody quite knows why, but everyone wants {x} shares. One analyst calls it \"historic\", another \"a misunderstanding\"."], ["{x}'s crisis team has been meeting since dawn, without coffee. Shareholders didn't wait to sell."]], "funm": [["Markets are celebrating, even though nobody checked the source. Euphoria spreads to every stock."], ["For long minutes, no orders went through. When the exchange came back, everything was down."]], "react": "Reaction: {v} on the stocks involved"}, "it": {"asset": [["Il management di {x} ha presentato numeri sopra le attese e alza gli obiettivi. Diversi analisti rivedono al rialzo il prezzo obiettivo.", "Secondo alcune fonti, un grande gruppo sarebbe interessato a {x}. I volumi esplodono dall'apertura."], ["{x} ha presentato conti in calo e avverte che i prossimi mesi saranno difficili. I venditori prendono il controllo.", "Un caso interno indebolisce {x}. Gli investitori temono per la governance e alleggeriscono le posizioni."]], "sec": [["Gli ordini si moltiplicano nel settore {x}, spinto da una domanda più forte del previsto. I gestori aumentano l'esposizione.", "Un nuovo piano pubblico sosterrà il settore {x} per anni. I titoli coinvolti ne approfittano."], ["Il regolatore stringe le maglie sul settore {x}, con nuovi vincoli costosi. I margini potrebbero soffrirne.", "Costi in aumento e ordini in calo: il settore {x} attraversa un vuoto d'aria."]], "reg": [["{x} — Gli ultimi dati sorprendono in positivo: consumi e industria accelerano. Arrivano capitali.", "{x} — Le autorità annunciano massicce misure di sostegno. I mercati locali festeggiano."], ["{x} — La crescita rallenta più del previsto e la fiducia cala. Gli investitori stranieri si ritirano.", "{x} — Le tensioni politiche mettono in dubbio le riforme. La valuta locale scivola."]], "mkt": [["Buone notizie per tutto il listino: il clima migliora e torna l'appetito per il rischio. La maggior parte dei titoli sale."], ["Panico sui mercati: gli investitori si rifugiano nella liquidità. Pochi titoli sfuggono al calo."]], "oil": [["Timori sull'offerta: il barile sale con forza. Guadagnano i petroliferi, soffrono i trasporti."], ["Eccesso di produzione: il barile crolla. Buona notizia per le compagnie aeree, meno per l'energia."]], "fun": [["Nessuno sa bene perché, ma tutti vogliono azioni {x}. Un analista parla di «momento storico», un altro di «equivoco»."], ["In {x} l'unità di crisi è riunita dall'alba, senza caffè. Gli azionisti non hanno aspettato per vendere."]], "funm": [["I mercati festeggiano, anche se nessuno ha verificato la fonte. L'euforia contagia tutti i titoli."], ["Per lunghi minuti non è passato nessun ordine. Quando la Borsa è tornata, era tutto in calo."]], "react": "Reazione: {v} sui titoli coinvolti"}};
+const HELP={"fr": {"rsi": "Mesure la force des hausses face aux baisses sur les 14 derniers ticks, de 0 à 100. Au-dessus de 70, l'action est en surachat (elle a beaucoup monté et peut corriger) ; sous 30, en survente (elle peut rebondir).", "per": "Prix divisé par le bénéfice : combien d'années de bénéfice vous payez en achetant. On le compare à la moyenne du secteur : au-dessus, elle est chère ; en dessous, bon marché.", "div": "Part du prix que l'entreprise distribue chaque année. Dans le jeu, il est versé en 4 fois pendant la partie ; si vous êtes à découvert, c'est vous qui le payez.", "ma": "Écart entre le prix actuel et sa moyenne des 20 derniers ticks. Au-dessus, la dynamique est haussière ; trop loin (plus de 6 %), elle peut être étirée et corriger.", "vol": "Amplitude typique du prix à chaque tick. Une forte volatilité offre plus d'opportunités, mais aussi plus de risque.", "beta": "Sensibilité au marché. Un bêta de 1 suit le marché ; 0,8 amortit ses mouvements (défensive) ; 1,4 les amplifie (agressive)."}, "es": {"rsi": "Mide la fuerza de las subidas frente a las bajadas de los últimos 14 ticks, de 0 a 100. Por encima de 70 está sobrecomprada (subió mucho y puede corregir); por debajo de 30, sobrevendida (puede rebotar).", "per": "Precio dividido por beneficio: cuántos años de beneficio pagas al comprar. Se compara con la media de su sector: por encima es cara, por debajo barata.", "div": "Porcentaje del precio que la empresa reparte al año. En el juego se cobra en 4 pagos durante la partida; si estás en corto, lo pagas tú.", "ma": "Distancia entre el precio actual y su media de los últimos 20 ticks. Por encima indica impulso alcista; muy lejos (más de 6 %) puede estar estirada y corregir.", "vol": "Cuánto se mueve el precio en un tick típico. Alta volatilidad significa más oportunidades, pero también más riesgo.", "beta": "Sensibilidad al mercado. Beta 1 se mueve como el mercado; 0,8 amortigua los movimientos (defensiva); 1,4 los amplifica (agresiva)."}, "en": {"rsi": "Measures the strength of gains versus losses over the last 14 ticks, from 0 to 100. Above 70 the stock is overbought (it rose a lot and may pull back); below 30 it's oversold (it may bounce).", "per": "Price divided by earnings: how many years of profit you pay for when you buy. Compared with its sector average: above means expensive, below means cheap.", "div": "Share of the price the company pays out each year. In the game it's paid in 4 instalments during the session; if you're short, you pay it.", "ma": "Gap between the current price and its 20-tick average. Above it signals upward momentum; too far (over 6 %) it may be stretched and pull back.", "vol": "How much the price typically moves each tick. High volatility means more opportunities but also more risk.", "beta": "Sensitivity to the market. A beta of 1 moves with the market; 0.8 softens its moves (defensive); 1.4 amplifies them (aggressive)."}, "it": {"rsi": "Misura la forza dei rialzi rispetto ai ribassi negli ultimi 14 tick, da 0 a 100. Sopra 70 il titolo è ipercomprato (è salito molto e può correggere); sotto 30 è ipervenduto (può rimbalzare).", "per": "Prezzo diviso per utile: quanti anni di utili paghi comprando. Si confronta con la media del settore: sopra è cara, sotto economica.", "div": "Quota del prezzo che la società distribuisce ogni anno. Nel gioco viene pagato in 4 rate durante la partita; se sei allo scoperto, lo paghi tu.", "ma": "Distanza tra il prezzo attuale e la media degli ultimi 20 tick. Sopra indica slancio rialzista; troppo lontano (oltre il 6 %) può essere tirato e correggere.", "vol": "Quanto si muove il prezzo in un tick tipico. Alta volatilità significa più opportunità ma anche più rischio.", "beta": "Sensibilità al mercato. Beta 1 si muove come il mercato; 0,8 ammortizza i movimenti (difensiva); 1,4 li amplifica (aggressiva)."}};
+const TIPS={
+fr:[["J'ai un bon pressentiment sur {x}.","Rumeur : du positif se prépare pour {x}.","Je renforcerais {x} en ce moment."],["{x} me semble fragile en ce moment.","Je réduirais {x} si j'étais vous.","Bruits de couloir inquiétants sur {x}."],["Restez diversifiés, le marché est nerveux.","Ne courez pas après une hausse déjà faite.","Gardez des liquidités sous le coude."]],
+es:[["Tengo un buen presentimiento con {x}.","Rumor: algo bueno se prepara para {x}.","Yo reforzaría {x} ahora mismo."],["{x} me parece frágil ahora mismo.","Yo reduciría {x} si fuera tú.","Rumores de pasillo preocupantes sobre {x}."],["Diversifica, el mercado está nervioso.","No persigas una subida que ya pasó.","Guarda algo de efectivo a mano."]],
+en:[["I've got a good feeling about {x}.","Word is something good is coming for {x}.","I'd add to {x} right now."],["{x} looks fragile right now.","I'd trim {x} if I were you.","Worrying whispers about {x}."],["Stay diversified, the market is jumpy.","Don't chase a rally that's already happened.","Keep some cash on hand."]],
+it:[["Ho un buon presentimento su {x}.","Si dice che stia arrivando qualcosa di buono per {x}.","Io rafforzerei {x} adesso."],["{x} mi sembra fragile in questo momento.","Io ridurrei {x} se fossi in te.","Voci di corridoio preoccupanti su {x}."],["Diversifica, il mercato è nervoso.","Non inseguire un rialzo già avvenuto.","Tieni un po' di liquidità a portata di mano."]]};
+
+// ---------- données ----------
+const SC={energy:'#f29d12',tech:'#3446f5',health:'#12b5a5',food:'#5fae2e',bank:'#7a5af5',industry:'#7d8299',transport:'#0ea5e9',luxury:'#d946a0',telecom:'#c084fc',realestate:'#c2773a'};
+const ICON={energy:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',tech:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',health:'<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/>',food:'<path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15zM5 19l8-8"/>',bank:'<path d="M3 9l9-5 9 5zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',industry:'<path d="M3 20V10l5 3v-3l5 3v-3l5 3V4h3v16z"/>',transport:'<path d="M3 12l18-8-6 17-3-7z"/>',luxury:'<path d="M6 4h12l4 5-10 12L2 9zM2 9h20M9 4l3 17 3-17"/>',telecom:'<path d="M12 21v-8M8.5 9.5a5 5 0 017 0M5.5 6.5a9 9 0 0113 0"/><circle cx="12" cy="12" r="1.6"/>',realestate:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>'};
+const MICON={amateur:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',medium:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',expert:'<path d="M7 4v16M17 4v16"/><rect x="5" y="8" width="4" height="7" rx="1"/><rect x="15" y="6" width="4" height="9" rx="1"/><path d="M12 6v12"/><rect x="10" y="10" width="4" height="5" rx="1"/>',funny:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1.5 2 6.5 2 8 0M9 9h.01M15 9h.01"/>'};
+const MC={amateur:'#079a6b',medium:'#3446f5',expert:'#c9d1d9',funny:'#d946a0'};
+const MODES=['amateur','medium','expert','funny'];
+const REG={eu:{d:.0001,v:.0025,m:.9},us:{d:.0002,v:.003,m:1},cn:{d:.0005,v:.005,m:1.4},latam:{d:.0001,v:.005,m:1.5}};
+const SENS={tech:{rate:-.10},bank:{rate:.06},luxury:{rate:-.04},energy:{rate:-.02,oil:.05},health:{rate:-.03},food:{rate:-.01,oil:-.01},industry:{rate:-.05,oil:-.015},transport:{rate:-.04,oil:-.04}};
+const EXP=[['HELI','Héliodor','energy','eu',58,.010,.8,11,4.5],['TXON','Texon Oil','energy','us',92,.011,.9,9,5.2],['LONG','Longhai Power','energy','cn',14,.015,1,8,3.1],['ANDS','Andes Solar','energy','latam',21,.017,1.1,14,1.2],['NOVA','Novalis','tech','eu',84,.012,1.2,28,.5],['QBIT','Quantix','tech','us',210,.014,1.4,41,0],['DRGN','Dragonchip','tech','cn',46,.018,1.5,33,0],['PAMP','Pampa Digital','tech','latam',18,.02,1.3,25,0],['BIOM','Biomédix','health','eu',96,.009,.7,19,2.4],['VIRE','Vireo Pharma','health','us',150,.011,.8,22,1.8],['KANG','Kangda Bio','health','cn',33,.016,1,27,.3],['LAMB','Maison Lambert','food','eu',52,.006,.6,17,3],['GARO','Brasseries Garonne','food','eu',34,.008,.7,15,2.8],['HARV','Big Harvest','food','us',61,.008,.7,18,2.5],['COSE','Cosecha Andina','food','latam',12,.014,.9,12,3.5],['DELO','Banque Delorme','bank','eu',63,.009,1.1,9,5.5],['LIBT','Liberty Trust','bank','us',74,.010,1.2,11,3.2],['JADE','Jade Bank','bank','cn',7.8,.013,1,5,6.1],['AUST','Banco Austral','bank','latam',9.5,.016,1.3,7,5],['ROBO','Robotek','industry','eu',112,.012,1.2,23,1.1],['PACM','Pacific Motors','industry','us',48,.013,1.2,12,1.5],['AERO','Aérolys','transport','eu',165,.013,1.3,16,1],['SILK','Silk Road Cargo','transport','cn',27,.016,1.2,13,2],['AURE','Aurelle','luxury','eu',310,.010,1.1,30,1.6]];
+const FUN=[['Grève Express','FR',12,['Des grévistes professionnels livrés en 2 h','Huelguistas profesionales a domicilio en 2 h','Professional strikers delivered in 2 hours','Scioperanti professionisti consegnati in 2 ore']],['Baguette Quantique','FR',4.2,['La baguette à la fois fraîche et rassise','La baguette fresca y dura a la vez','The baguette that is both fresh and stale','La baguette fresca e raffermo insieme']],['Râleur & Fils','FR',31,['Plaintes sur mesure depuis 1789','Quejas a medida desde 1789','Bespoke complaining since 1789','Lamentele su misura dal 1789']],['Freedom Portions Inc.','US',66,['Le petit menu pèse 3 kilos','El menú pequeño pesa 3 kilos','The small menu weighs 3 kilos','Il menù piccolo pesa 3 chili']],['Lawsuit-o-Matic','US',140,['Un procès par minute, café compris','Una demanda por minuto, café incluido','One lawsuit per minute, coffee included','Una causa al minuto, caffè incluso']],['Queue Masters Ltd','UK',22,['On fait la queue pour vous, poliment','Hacemos la cola por ti, con educación','We queue for you, politely','Facciamo la fila per voi, con garbo']],['Rainy Day Umbrellas','UK',9,['Marché garanti 365 jours par an','Mercado garantizado 365 días al año','Guaranteed market 365 days a year','Mercato garantito 365 giorni l\'anno']],['Bürokratie 4.0 AG','DE',18,['Le formulaire pour demander un formulaire','El formulario para pedir un formulario','The form to request a form','Il modulo per richiedere un modulo']],['Pausa Caffè SpA','IT',7.5,['Dix pauses café par jour, certifiées','Diez pausas de café al día, certificadas','Ten certified coffee breaks a day','Dieci pause caffè al giorno, certificate']],['Mamma Mia Cloud','IT',45,['Vos données cuites al dente','Tus datos cocidos al dente','Your data cooked al dente','I tuoi dati cotti al dente']],['Siesta Systems','ES',3.3,['Serveurs en veille de 14 h à 17 h','Servidores en reposo de 14 h a 17 h','Servers asleep from 2 to 5 pm','Server a riposo dalle 14 alle 17']],['Neutral Bank AG','CH',210,['Aucun avis, même sur vos comptes','No opinamos de nada, ni de tu cuenta','No opinions, not even on your account','Nessuna opinione, nemmeno sul tuo conto']],['Coucou Watches','CH',88,['À l\'heure, à la nanoseconde près','Puntuales al nanosegundo','On time to the nanosecond','Puntuali al nanosecondo']],['Cachai Telecom','CL',5.1,['Le seul réseau qui comprend « po »','La única red que entiende el «po»','The only network that understands "po"','L\'unica rete che capisce il «po»']],['Ojigi Robotics','JP',37,['Des robots qui s\'excusent avant de tomber en panne','Robots que se disculpan antes de averiarse','Robots that apologise before breaking down','Robot che si scusano prima di guastarsi']],['Kangourou Express','AU',14,['Livraison par bonds, colis un peu secoués','Entrega a saltos, paquetes algo agitados','Delivery by hops, parcels slightly shaken','Consegna a balzi, pacchi un po\' scossi']]];
+const CC={FR:'#3446f5',US:'#e2464b',UK:'#0ea5e9',DE:'#f29d12',IT:'#079a6b',ES:'#ff7a00',CH:'#d946a0',CL:'#7a5af5',JP:'#12b5a5',AU:'#c2410c'};
+const AN=[{n:'Margaux',rel:.75,c:'#12b5a5',r:'an1'},{n:'Diego',rel:.55,c:'#f29d12',r:'an2'},{n:'Gégé',rel:.35,c:'#d946a0',r:'an3'}];
+
+function assets(mode){
+  if(mode==='amateur'){const p=[64,128,96,48,72,88,56,150,38,82],v=[.008,.012,.008,.005,.009,.010,.011,.010,.007,.009],b=[.8,1.3,.7,.6,1.1,1.1,1.2,1.1,.7,.9];return SECK.map((s,i)=>({sec:s,reg:'eu',p0:p[i],vol:v[i],beta:b[i],d:s==='tech'?.0003:0}))}
+  if(mode==='medium'){const ss=['energy','tech','health','food','bank'],bp=[60,120,90,45,55],bv=[.008,.012,.008,.005,.008],out=[];
+    ss.forEach((s,i)=>REGK.forEach(g=>out.push({sec:s,reg:g,p0:Math.round(bp[i]*({eu:1,us:1.4,cn:.5,latam:.35})[g]*100)/100,vol:bv[i]*REG[g].m,beta:1,d:s==='tech'&&g==='cn'?.0006:0})));return out}
+  if(mode==='expert')return EXP.map(e=>({tk:e[0],nm:e[1],sec:e[2],reg:e[3],p0:e[4],vol:e[5],beta:e[6],per:e[7],div:e[8],d:0}));
+  return FUN.map(f=>({nm:f[0],reg:f[1],sec:'fun',p0:f[2],tag:f[3],vol:.018,beta:.8,d:0}));
+}
+const li=()=>LANGS.indexOf(lang);
+const secL=s=>SECL[lang][SECK.indexOf(s)]||s;
+const regL=g=>REGK.includes(g)?REGL[lang][REGK.indexOf(g)]:g;
+function nom(a){return a.nm||(S.mode==='medium'?secL(a.sec)+' · '+regL(a.reg):secL(a.sec))}
+function sub(a){if(S.mode==='amateur')return SECD[lang][SECK.indexOf(a.sec)];if(S.mode==='medium')return regL(a.reg);if(S.mode==='expert')return a.tk+' · '+regL(a.reg);return ''}
+function couleur(a){return S.mode==='funny'?CC[a.reg]:SC[a.sec]}
+function icone(a){return S.mode==='funny'?a.reg:'<svg viewBox="0 0 24 24">'+ICON[a.sec]+'</svg>'}
+
+// ---------- moteur ----------
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const W={amateur:[['sec',.8],['mkt',.2]],medium:[['asset',.3],['sec',.25],['reg',.3],['mkt',.15]],expert:[['asset',.4],['sec',.2],['reg',.15],['mkt',.1],['oil',.15]],funny:[['asset',.85],['mkt',.15]]};
+function cibles(n,A){if(n.k==='asset')return[n.x];if(n.k==='sec')return A.map((a,i)=>a.sec===n.x?i:-1).filter(i=>i>=0);if(n.k==='reg')return A.map((a,i)=>a.reg===n.x?i:-1).filter(i=>i>=0);if(n.k==='mkt')return A.map((a,i)=>i);return[]}
+function depeche(r,mode,A){
+  let u=r(),k=W[mode].at(-1)[0];for(const[kk,w]of W[mode]){if(u<w){k=kk;break}u-=w}
+  const pos=r()<.55,sg=pos?1:-1,f=mode==='funny'?1.7:1,tp=Math.floor(r()*4),n={k,pos,tp};
+  if(k==='asset'){n.x=Math.floor(r()*A.length);n.choc=sg*f*(.04+r()*.08)}
+  else if(k==='sec'){n.x=pick(r,[...new Set(A.map(a=>a.sec))]);n.choc=sg*(.025+r()*.045)}
+  else if(k==='reg'){n.x=pick(r,[...new Set(A.map(a=>a.reg))]);n.choc=sg*(.02+r()*.04)}
+  else if(k==='mkt'){n.choc=sg*f*(.015+r()*.025);if(mode==='expert')n.rate=pos&&tp%3===0?-.25:!pos&&tp%3===2?.25:0}
+  else{n.oil=sg*(.05+r()*.07);n.choc=0}
+  return n;
+}
+function simuler(seed,mode,A){
+  const r=rng(seed),N=NT,P=A.map(a=>[a.p0]),dr=A.map(()=>0),M={rate:[3],oil:[80],infl:[2.4],fx:[1.08]},news=[],tips=[],ev={},fuite={};
+  let x=3+Math.floor(r()*3);while(x<=N-2){const n=depeche(r,mode,A);n.t=x;ev[x]=n;news.push(n);x+=4+Math.floor(r()*6)}
+  news.forEach(n=>{if(n.k==='oil'&&mode!=='expert')return;if(r()<.78){const an=Math.floor(r()*3),ok=r()<AN[an].rel,tt=n.t-2-Math.floor(r()*3);if(tt>=1)tips.push({t:tt,an,k:n.k,x:n.x,pos:ok?n.pos:!n.pos,res:n.t,ok,tp:Math.floor(r()*3),oil:n.oil})}
+    [n.t-2,n.t-1].forEach(tt=>{if(tt>0)(fuite[tt]=fuite[tt]||[]).push(n)})});
+  for(let tt=5;tt<N;tt+=10+Math.floor(r()*9))tips.push({t:tt,an:Math.floor(r()*3),f:Math.floor(r()*3)});
+  tips.sort((a,b)=>a.t-b.t);
+  const regs=[...new Set(A.map(a=>a.reg))],secs=[...new Set(A.map(a=>a.sec))],fun=mode==='funny',exp=mode==='expert';
+  for(let tt=1;tt<=N;tt++){
+    const n=ev[tt],saut=A.map(()=>0);let dRate=gauss(r)*.006,dOil=gauss(r)*.007;
+    (fuite[tt]||[]).forEach(nn=>cibles(nn,A).forEach(i=>saut[i]+=nn.choc*.1));
+    if(n){if(n.rate)dRate+=n.rate;if(n.oil)dOil+=n.oil;cibles(n,A).forEach(i=>{saut[i]+=n.choc;dr[i]+=n.choc*.04})}
+    M.rate.push(+Math.max(0,M.rate[tt-1]+dRate).toFixed(3));M.oil.push(+(M.oil[tt-1]*Math.exp(dOil)).toFixed(2));
+    M.infl.push(+(M.infl[tt-1]+gauss(r)*.01+dOil*.4).toFixed(3));M.fx.push(+(M.fx[tt-1]*Math.exp(gauss(r)*.002-dRate*.01)).toFixed(4));
+    const m=gauss(r)*.004*(fun?1.5:1),rf={},sf={};regs.forEach(g=>rf[g]=gauss(r)*(REG[g]?.v||.004)+(REG[g]?.d||0));secs.forEach(s=>sf[s]=gauss(r)*.003);
+    A.forEach((a,i)=>{let ret=a.beta*m+rf[a.reg]+sf[a.sec]+gauss(r)*a.vol+a.d+dr[i]+saut[i];
+      if(exp){const sn=SENS[a.sec]||{};ret+=(sn.rate||0)*dRate+(sn.oil||0)*dOil*10}
+      dr[i]*=.8;P[i].push(Math.round(Math.max(.2,P[i][tt-1]*Math.exp(ret))*100)/100)});
+  }
+  return{P,news,tips,M};
+}
+
+// ---------- état ----------
+let lang=ls.get('corb-lang')||(LANGS.find(l=>(navigator.language||'').startsWith(l))||'fr');
+let pid=ls.get('corb-pid');if(!pid){pid=Math.random().toString(36).slice(2,10);ls.set('corb-pid',pid)}
+let db=null,dbEtat='attente';
+const S={mode:null,code:null,nom:'',partie:null,joueurs:[],cash:DEPART,pos:{},real:{},nOrd:0,divT:0,A:null,sim:null,N:NT,tMs:0,t:-1,sel:null,side:'buy',view:'market',aside:'pf',fini:false,unsub:[],filt:'all',tri:'chg',allocBy:'sec',nNews:-1,setup:{kind:'solo',mode:'amateur',duree:30}};
+const t=(k,v)=>{let s=L[lang][k]??L.fr[k]??k;if(v)for(const a in v)s=s.split('{'+a+'}').join(v[a]);return s};
+const nf=d=>new Intl.NumberFormat(lang==='en'?'en-GB':lang,{minimumFractionDigits:d,maximumFractionDigits:d});
+const cr=v=>nf(0).format(v)+' cr',px=v=>nf(2).format(v),pct=v=>(v>=0?'+':'−')+nf(2).format(Math.abs(v*100))+' %',ud=v=>v>=0?'u':'d';
+
+// ---------- langue ----------
+function langs(){['langs','langs2'].forEach(id=>{const el=$(id);if(!el.children.length)el.innerHTML=$('langs').innerHTML;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))})}
+function appliquer(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  langs();
+  $('mgrid').innerHTML=MODES.map((m,k)=>`<button class="mcard" data-mode="${m}" style="--c:${MC[m]}"><span class="ic"><svg viewBox="0 0 24 24">${MICON[m]}</svg></span><b>${t('m_'+m)}</b><small>${t('m_'+m+'D')}</small><span class="lvl">${[0,1,2].map(j=>`<i class="${m==='funny'||j<=k?'on':''}"></i>`).join('')}</span><span class="go">${t('playM')} ›</span></button>`).join('');
+  $('modeRadios').innerHTML=MODES.map(m=>`<label class="radio" style="--c:${MC[m]}"><input type="radio" name="mode" value="${m}" ${S.setup.mode===m?'checked':''}><span class="ic"><svg viewBox="0 0 24 24">${MICON[m]}</svg></span><span><b>${t('m_'+m)}</b><small>${t('m_'+m+'D')}</small></span></label>`).join('');
+  $('durRadios').innerHTML=[15,30,60].map(d=>`<label class="radio"><input type="radio" name="dur" value="${d}" ${S.setup.duree===d?'checked':''}>${t('d'+d)}</label>`).join('');
+  $('bFin').setAttribute('aria-label',t('endBtn'));$('bFin').title=t('endBtn');
+  majDb();setupTxt();
+  if(S.sim){construire();rendu(true)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;ls.set('corb-lang',lang);appliquer()});
+
+// ---------- accueil / setup ----------
+function vue(v){['accueil','setup','salle','jeu'].forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
+function majDb(){$('dbNote').textContent=db?t('dbOn'):dbEtat==='attente'?t('dbWait'):t('dbOff')}
+function setupTxt(){const k=S.setup.kind;$('setupT').textContent=t(k+'T');$('fCode').hidden=k!=='join';$('fMode').hidden=$('fDur').hidden=k==='join';$('bStart').textContent=k==='join'?t('go'):t('start')}
+function setup(kind,mode){S.setup.kind=kind;if(mode)S.setup.mode=mode;$('err').textContent='';appliquer();vue('setup');$('nom').value=$('nom').value||ls.get('corb-nom')||''}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setup(b.dataset.go));
+$('mgrid').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)setup('solo',b.dataset.mode)};
+document.querySelector('[data-back]').onclick=()=>vue('accueil');
+$('setup').addEventListener('change',e=>{if(e.target.name==='mode')S.setup.mode=e.target.value;if(e.target.name==='dur')S.setup.duree=+e.target.value});
+$('codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
+const err=m=>$('err').textContent=m||'';
+$('bStart').onclick=()=>{const n=$('nom').value.trim();if(!n)return err(t('errName'));ls.set('corb-nom',n);
+  const k=S.setup.kind;if(k==='solo')solo(n);else if(k==='create')creer(n);else{const c=$('codeIn').value.trim();if(c.length!==6)return err(t('errCode6'));rejoindre(c,n)}};
+
+(async()=>{try{db=await window.claude?.use?.('db')}catch(e){db=null}dbEtat='fini';majDb();const s=ls.get('corb-session');if(db&&s?.code)rejoindre(s.code,s.nom,true)})();
+setTimeout(()=>{if(dbEtat==='attente'){dbEtat='lent';majDb()}},10000);
+
+// ---------- multi ----------
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function creer(n){
+  if(!db)return err(t('dbOff'));
+  let code='';crypto.getRandomValues(new Uint32Array(6)).forEach(x=>code+=AL[x%AL.length]);
+  try{await db.doc('parties/'+code).set({code,seed:Math.floor(Math.random()*2**31),mode:S.setup.mode,duree:S.setup.duree,hote:pid,statut:'attente',debut:0,cree:Date.now()});rejoindre(code,n)}catch(e){err(t('errConn'))}
+}
+async function rejoindre(code,n,auto){
+  if(!db)return err(t('dbOff'));err();
+  try{
+    const g=await db.doc('parties/'+code).get();
+    if(!g.exists){if(auto)ls.del('corb-session');else err(t('errCode'));return}
+    const ref=db.doc('joueurs/'+code+'-'+pid),moi=await ref.get();
+    reset();
+    if(moi.exists){const d=moi.data();S.cash=d.cash;S.pos=JSON.parse(JSON.stringify(d.pos||{}));S.real={...(d.real||{})};S.nOrd=d.n||0;S.divT=d.divT||0}
+    else await ref.set({pid,nom:n,partie:code,cash:DEPART,pos:{},real:{},n:0,divT:0,maj:Date.now()});
+    Object.assign(S,{mode:null,code,nom:n,multi:true});ls.set('corb-session',{code,nom:n});
+    S.unsub.push(db.doc('parties/'+code).onSnapshot(s=>{if(s.exists){S.partie=s.data();aJour()}}));
+    S.unsub.push(db.collection('joueurs').where('partie','==',code).onSnapshot(q=>{S.joueurs=q.docs.map(d=>d.data());aJour(true)}));
+  }catch(e){err(t('errConn'))}
+}
+$('bLancer').onclick=()=>db.doc('parties/'+S.code).update({statut:'en cours',debut:Date.now()+4000});
+$('bCopier').onclick=async()=>{try{await navigator.clipboard.writeText(S.code);$('bCopier').textContent=t('copied')}catch(e){}};
+let file=Promise.resolve();
+function sauver(){
+  const d={cash:S.cash,pos:S.pos,real:S.real,n:S.nOrd,divT:S.divT};
+  if(!S.multi){ls.set('corb-solo',{partie:S.partie,...d});return}
+  const doc={pid,nom:S.nom,partie:S.code,...JSON.parse(JSON.stringify(d)),maj:Date.now()};
+  file=file.then(()=>db.doc('joueurs/'+S.code+'-'+pid).set(doc)).catch(()=>toast(t('errConn')));
+}
+
+// ---------- solo ----------
+function solo(n,rep){
+  const st=rep||{partie:{code:'SOLO',seed:Math.floor(Math.random()*2**31),mode:S.setup.mode,duree:S.setup.duree,hote:pid,statut:'en cours',debut:Date.now()+2500,pause:0},cash:DEPART,pos:{},real:{},n:0,divT:0};
+  reset();Object.assign(S,{multi:false,code:'SOLO',nom:n,partie:st.partie,cash:st.cash,pos:st.pos||{},real:st.real||{},nOrd:st.n||0,divT:st.divT||0});
+  ls.set('corb-solo',st);ls.set('corb-session',{solo:true,nom:n});aJour();
+}
+function bots(tt){
+  const P=S.sim.P,A=S.A;
+  return[['bot1','hold'],['bot2','mom'],['bot3','con']].map(([k,st],b)=>{
+    let cash=DEPART,pos={},real={},x=0;const r=rng(S.partie.seed+b+7);
+    const ach=(ids,fr)=>{const part=cash*fr/ids.length;ids.forEach(i=>{const pp=P[i][x],q=Math.floor(part/(pp*(1+F)));if(q>0){cash-=q*pp*(1+F);const o=pos[i]||{q:0,c:0};o.q+=q;o.c+=q*pp*(1+F);pos[i]=o}})};
+    const tout=()=>{for(const i in pos){const o=pos[i],vv=o.q*P[i][x]*(1-F);cash+=vv;real[i]=(real[i]||0)+vv-o.c}pos={}};
+    if(st==='hold')ach([...A.keys()].sort(()=>r()-.5).slice(0,Math.min(6,A.length)),.92);
+    else for(x=6;x<=tt;x+=6){const rk=[...A.keys()].sort((a,c)=>P[a][x]/P[a][x-6]-P[c][x]/P[c][x-6]);tout();ach(st==='mom'?rk.slice(-3):rk.slice(0,3),.95)}
+    let v=cash;for(const i in pos)v+=pos[i].q*P[i][tt];return{id:k,nom:t(k),desc:t(k+'d'),valeur:v,cash,pos,real}});
+}
+
+// ---------- cycle ----------
+function reset(){S.unsub.forEach(u=>{try{typeof u==='function'&&u()}catch(e){}});Object.assign(S,{unsub:[],partie:null,joueurs:[],cash:DEPART,pos:{},real:{},nOrd:0,divT:0,A:null,sim:null,t:-1,sel:null,fini:false,nNews:-1,filt:'all',view:'market'})}
+function aJour(){
+  const p=S.partie;if(!p)return;
+  if(p.statut==='attente'){vue('salle');salle();return}
+  if(!S.sim){S.mode=p.mode||'amateur';S.A=assets(S.mode);S.sim=simuler(p.seed,S.mode,S.A);S.tMs=p.duree*60000/NT;S.allocBy=S.mode==='funny'?'reg':'sec';construire();vue('jeu');setView('market')}
+  rendu(true);
+}
+function salle(){
+  $('codeSalle').textContent=S.code;$('salleMode').textContent=t('m_'+(S.partie.mode||'amateur'))+' · '+t('d'+S.partie.duree);
+  $('listeSalle').innerHTML=S.joueurs.map(j=>`<li><span style="font-weight:600">${esc(j.nom)}</span><span class="meta">${j.pid===S.partie.hote?t('host'):''}${j.pid===pid?' · '+t('you'):''}</span></li>`).join('');
+  const h=S.partie.hote===pid;$('bLancer').hidden=!h;$('attHote').hidden=h;
+}
+const now=()=>S.partie.clos||S.partie.pause||Date.now();
+const tick=()=>clamp(Math.floor((now()-S.partie.debut)/S.tMs),0,NT);
+const pr=(i,tt=S.t)=>S.sim.P[i][Math.max(0,tt)];
+const valeurDe=(cash,pos,tt=S.t)=>{let v=cash;for(const i in pos)if(S.A[i])v+=(pos[i].q||0)*pr(+i,tt);return v};
+const val=()=>valeurDe(S.cash,S.pos);
+const expo=()=>{let s=0;for(const i in S.pos)if(S.pos[i].q<0)s-=S.pos[i].q*pr(+i);return s};
+const investi=()=>{let s=0;for(const i in S.pos)s+=Math.abs(S.pos[i].q)*pr(+i);return s};
+
+function spark(i,w=100,h=54){const a=S.sim.P[i].slice(Math.max(0,S.t-40),S.t+1);if(a.length<2)a.push(a[0]);const mn=Math.min(...a),mx=Math.max(...a),d=mx-mn||1;
+  const pts=a.map((v,k)=>[(k/(a.length-1)*w).toFixed(1),(h-4-(v-mn)/d*(h-10)).toFixed(1)]);const l='M'+pts.map(p=>p.join(' ')).join('L');return[l,l+`L${w} ${h}L0 ${h}Z`]}
+const spSvg=(i,h=54)=>`<svg class="sp" id="s${i}" viewBox="0 0 100 ${h}" preserveAspectRatio="none"><path class="a"/><path class="l"/></svg>`;
+
+// ---------- construction du marché ----------
+function construire(){
+  const A=S.A,m=S.mode;$('jMode').textContent=t('m_'+m);$('hCode').textContent=S.multi?'#'+S.code:t('soloCode');$('bPause').hidden=S.multi;
+  $('macro').hidden=m!=='expert';$('filtres').hidden=!(m==='expert'||m==='medium');$('tri').hidden=false;
+  const tris=m==='expert'?['chg','loss','name','rsi','per']:['chg','loss','name'];if(!tris.includes(S.tri))S.tri='chg';
+  $('tri').innerHTML=tris.map(k=>`<option value="${k}" ${S.tri===k?'selected':''}>${t('s'+k[0].toUpperCase()+k.slice(1))}</option>`).join('');
+  const RC={eu:'#3446f5',us:'#e2464b',cn:'#f29d12',latam:'#079a6b'};
+  if(m==='medium'||m==='expert'){const secs=[...new Set(A.map(a=>a.sec))],fr=REGK.includes(S.filt)?S.filt:'all',fsec=secs.includes(S.filt)?S.filt:'all';
+    const opt=(v,l,sel)=>`<option value="${v}" ${sel===v?'selected':''}>${esc(l)}</option>`;
+    $('filtres').innerHTML=`<button id="fAll" class="${S.filt==='all'?'on':''}">${esc(t('all'))}</button><select id="fReg" aria-label="${esc(t('byRegion'))}" class="${fr!=='all'?'on':''}">${opt('all',t('byRegion'),fr)}${REGK.map(g=>opt(g,regL(g),fr)).join('')}</select><select id="fSec" aria-label="${esc(t('bySector'))}" class="${fsec!=='all'?'on':''}">${opt('all',t('bySector'),fsec)}${secs.map(x=>opt(x,secL(x),fsec)).join('')}</select>`}
+  if(m==='amateur'||m==='funny'){
+    $('marche').innerHTML=`<div class="liste" id="liste">${A.map((a,i)=>`<button class="row norsi" data-a="${i}" id="row${i}"><span class="ch"><span class="ic" style="--c:${couleur(a)}">${icone(a)}</span><span class="cn"><b>${esc(nom(a))}<span class="held" id="h${i}" hidden></span></b><small>${esc(m==='funny'?a.tag[li()]:sub(a))}</small></span></span>${spSvg(i,30)}<span class="pr" id="p${i}"></span><em class="pill" id="v${i}"></em></button>`).join('')}</div>`;
+  }else if(m==='medium'){
+    $('marche').innerHTML=`<div class="liste" id="liste">${A.map((a,i)=>`<button class="row norsi" data-a="${i}" id="row${i}"><span class="ch"><span class="ic" style="--c:${couleur(a)}">${icone(a)}</span><span class="cn"><b>${esc(secL(a.sec))}<span class="held" id="h${i}" hidden></span></b><small><i class="rtag" style="--c:${RC[a.reg]}"></i>${esc(regL(a.reg))}</small></span></span>${spSvg(i,30)}<span class="pr" id="p${i}"></span><em class="pill" id="v${i}"></em></button>`).join('')}</div>`;
+  }else{
+    $('marche').innerHTML=`<div class="liste" id="liste">${A.map((a,i)=>`<button class="row" data-a="${i}" id="row${i}"><span class="ch"><span class="ic" style="--c:${couleur(a)}">${icone(a)}</span><span class="cn"><b>${a.tk}<span class="held" id="h${i}" hidden></span></b><small>${esc(a.nm)} · ${a.reg.toUpperCase()}</small></span></span>${spSvg(i,30)}<span class="pr" id="p${i}"></span><em class="pill" id="v${i}"></em><span class="rsi" id="r${i}">—</span></button>`).join('')}</div>`;
+  }
+  S.nNews=-1;
+}
+$('marche').onclick=e=>{const b=e.target.closest('[data-a]');if(b)ouvrir(+b.dataset.a)};
+$('filtres').onchange=e=>{const el=e.target,o=el.id==='fReg'?$('fSec'):$('fReg');if(el.value!=='all'){o.value='all';S.filt=el.value}else S.filt='all';
+  el.classList.toggle('on',el.value!=='all');o.classList.remove('on');$('fAll').classList.toggle('on',S.filt==='all');rendu(true)};
+$('filtres').addEventListener('click',e=>{if(e.target.id!=='fAll')return;S.filt='all';$('fReg').value=$('fSec').value='all';$('fReg').classList.remove('on');$('fSec').classList.remove('on');e.target.classList.add('on');rendu(true)});
+$('tri').onchange=e=>{S.tri=e.target.value;rendu(true)};
+
+function rsi(a,tt,n=14){if(tt<n)return null;let g=0,l=0;for(let k=tt-n+1;k<=tt;k++){const d=a[k]-a[k-1];d>0?g+=d:l-=d}return l?100-100/(1+g/l):100}
+
+// ---------- rendu ----------
+function rendu(force){
+  if(!S.sim||!S.partie||S.partie.statut==='attente'||$('jeu').hidden)return;
+  const n=now(),av=S.partie.debut-n,fin=S.partie.debut+NT*S.tMs,reste=fin-n;
+  $('clock').textContent=S.partie.clos?t('closed'):S.partie.pause?t('paused'):av>0?t('opening',{s:Math.ceil(av/1000)}):reste>0?hms(reste):t('closed');
+  $('prog').style.width=clamp((n-S.partie.debut)/(NT*S.tMs),0,1)*100+'%';
+  $('bPause').textContent=S.partie.pause?'▶':'II';
+  const tt=tick();if(tt===S.t&&!force)return;S.t=tt;
+  dividendes();marche();entete();chips();pf();conseils();classement();depeches();bande();if(S.selR!=null)joueur();
+  if(S.sel!==null)feuille();
+  if(((tt>=NT&&reste<=0)||S.partie.clos)&&!S.fini)terminer();
+}
+const hms=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+setInterval(()=>rendu(false),400);
+
+function marche(){
+  const A=S.A;
+  const avance=S.t!==S.prevT;S.prevT=S.t;
+  A.forEach((a,i)=>{const p=pr(i),v=p/a.p0-1,q=S.pos[i]?.q||0;
+    const pe=$('p'+i);pe.textContent=px(p);
+    if(avance&&S.t>0){const dd=p-pr(i,S.t-1);const fx=pe;fx.classList.remove('fu','fd');if(dd){void fx.offsetWidth;fx.classList.add(dd>0?'fu':'fd')}}const ve=$('v'+i);ve.textContent=pct(v);ve.className='pill '+ud(v);
+    const s=$('s'+i);if(s){const[l,ar]=spark(i,100,30);s.querySelector('.l').setAttribute('d',l);s.querySelector('.a').setAttribute('d',ar);s.dataset.d=ud(v)}
+    const h=$('h'+i);h.hidden=!q;h.textContent=q>0?'× '+q:'−'+(-q);
+    if(S.mode==='expert'){const r=rsi(S.sim.P[i],S.t),re=$('r'+i);re.textContent=r==null?'—':Math.round(r);re.className='rsi '+(r>70?'hot':r<30&&r!=null?'cold':'')}
+  });
+  if(S.mode==='expert'){
+    const M=S.sim.M,T=S.t,mk=(k,v,d,f)=>`<div>${t('macro_'+k)}<b>${f(v)}</b><span class="${d>=0?'u':'d'}" style="font-weight:600">${d>=0?'▲':'▼'} ${f(Math.abs(d))}</span></div>`;
+    $('macro').innerHTML=mk('rate',M.rate[T],M.rate[T]-M.rate[0],v=>nf(2).format(v)+' %')+mk('infl',M.infl[T],M.infl[T]-M.infl[0],v=>nf(1).format(v)+' %')+mk('oil',M.oil[T],M.oil[T]-M.oil[0],v=>nf(1).format(v)+' $')+mk('fx',M.fx[T],M.fx[T]-M.fx[0],v=>nf(3).format(v));
+  }
+  {const f=S.filt,ord=[...A.keys()].filter(i=>f==='all'||A[i].sec===f||A[i].reg===f);
+    const key={chg:i=>-(pr(i)/A[i].p0),loss:i=>pr(i)/A[i].p0,name:i=>A[i].tk||nom(A[i]),rsi:i=>-(rsi(S.sim.P[i],S.t)??50),per:i=>A[i].per*pr(i)/A[i].p0}[S.tri]||(i=>i);
+    ord.sort((a,b)=>{const x=key(a),y=key(b);return x<y?-1:x>y?1:0});
+    A.forEach((a,i)=>{const r=$('row'+i);if(r)r.hidden=!ord.includes(i)});
+    const li=$('liste');if(li)ord.forEach(i=>li.appendChild($('row'+i)));}
+}
+function entete(){const v=val(),p=v/DEPART-1;$('hTot').textContent=cr(v);const e=$('hPerf');e.textContent=pct(p);e.className='pill '+ud(p);$('hCash').textContent=cr(S.cash);$('hInv').textContent=cr(investi())}
+function chips(){
+  const ids=Object.keys(S.pos).filter(i=>S.pos[i].q);
+  $('chips').innerHTML=ids.length?ids.map(i=>{const a=S.A[i],o=S.pos[i],pl=o.q*pr(+i)-o.c,base=Math.abs(o.c)||1;return`<button class="chip" data-a="${i}"><span class="ic" style="--c:${couleur(a)}">${icone(a)}</span>${esc(S.mode==='expert'?a.tk:nom(a))}<em>${pct(pl/base)}</em></button>`}).join(''):`<span class="chip vide">${t('none')}</span>`;
+}
+$('chips').onclick=e=>{const b=e.target.closest('[data-a]');if(b)ouvrir(+b.dataset.a)};
+
+function pf(){
+  const by=S.allocBy,opts=S.mode==='amateur'?['sec']:S.mode==='funny'?['reg']:['sec','reg'];
+  $('allocBy').innerHTML=opts.length>1?opts.map(o=>`<button data-b="${o}" aria-pressed="${by===o}">${t(o==='sec'?'bySector':'byRegion')}</button>`).join(''):'';
+  const g={};let tot=val();if(tot<=0)tot=1;
+  for(const i in S.pos){const a=S.A[i],q=S.pos[i].q;if(!q)continue;const k=by==='sec'?a.sec:a.reg;g[k]=(g[k]||0)+Math.abs(q)*pr(+i)}
+  const col=k=>by==='sec'?(SC[k]||'#999'):S.mode==='funny'?CC[k]:({eu:'#3446f5',us:'#e2464b',cn:'#f29d12',latam:'#079a6b'})[k];
+  const lab=k=>by==='sec'?secL(k):regL(k);
+  const parts=[...Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[lab(k),v,col(k)]),[t('cash2'),Math.max(0,S.cash),'var(--line)']];
+  const sum=parts.reduce((s,p)=>s+p[1],0)||1;
+  $('alloc').innerHTML=parts.map(p=>`<i style="width:${p[1]/sum*100}%;background:${p[2]}"></i>`).join('');
+  $('leg').innerHTML=parts.map(p=>`<span><i style="background:${p[2]}"></i>${esc(p[0])}<em>${nf(0).format(p[1]/sum*100)} %</em></span>`).join('');
+  const ids=Object.keys(S.pos).filter(i=>S.pos[i].q);
+  $('pfList').innerHTML=ids.length?ids.map(i=>{const a=S.A[i],o=S.pos[i],p=pr(+i),pl=o.q*p-o.c;return`<button class="prow" data-a="${i}"><span class="ic" style="--c:${couleur(a)}">${icone(a)}</span><span class="cn"><b>${esc(nom(a))}</b><small>${o.q>0?'':t('short')+' · '}${t('qty',{q:Math.abs(o.q)})} · ${t('avg')} ${px(Math.abs(o.c/o.q))}</small></span><span class="val">${cr(o.q*p)}<em class="pill ${ud(pl)}">${pl>=0?'+':'−'}${cr(Math.abs(pl))}</em></span></button>`}).join(''):`<p class="vide">${t('noPos')}</p>`;
+}
+$('allocBy').onclick=e=>{const b=e.target.closest('[data-b]');if(b){S.allocBy=b.dataset.b;pf()}};
+$('pfList').onclick=e=>{const b=e.target.closest('[data-a]');if(b)ouvrir(+b.dataset.a,'sell')};
+
+function cible(k,x){if(k==='asset')return nom(S.A[x]);if(k==='sec')return secL(x);if(k==='reg')return regL(x);if(k==='oil')return t('oilLabel');return t('mktLabel')}
+function conseils(){
+  const T=S.t,vis=S.sim.tips.filter(x=>x.t<=T),res=AN.map(()=>[0,0]);
+  vis.forEach(x=>{if(x.f==null&&x.res<=T){res[x.an][1]++;if(x.ok)res[x.an][0]++}});
+  $('ans').innerHTML=AN.map((a,k)=>`<div class="an"><span class="av" style="--c:${a.c}">${a.n[0]}</span><b>${a.n}</b>${t(a.r)}<span class="rec">${t('record',{ok:res[k][0],n:res[k][1]})}${S.mode==='expert'&&res[k][1]?' · '+Math.round(res[k][0]/res[k][1]*100)+' %':''}</span></div>`).join('');
+  $('tips').innerHTML=vis.length?vis.slice(-20).reverse().map(x=>{const a=AN[x.an],txt=x.f!=null?TIPS[lang][2][x.f]:TIPS[lang][x.pos?0:1][x.tp].replace('{x}',cible(x.k,x.x));
+    const st=x.f!=null?'':x.res<=T?`<em class="pill ${x.ok?'u':'d'}">${t(x.ok?'right':'wrong')}</em>`:`<em class="pill n">${t('pending')}</em>`;
+    return`<div class="tip"><span class="av" style="--c:${a.c}">${a.n[0]}</span><div class="bulle"><header><b>${a.n}</b><span>${hace(T-x.t)}</span></header>${esc(txt)}${st?'<br>'+st:''}</div></div>`}).join(''):`<p class="vide">${t('noTips')}</p>`;
+}
+function titre(n){const fun=S.mode==='funny',arr=fun&&n.k==='asset'?NEWS[lang].fun:fun&&n.k==='mkt'?NEWS[lang].funm:NEWS[lang][n.k],l=arr[n.pos?0:1];
+  let s=l[n.tp%l.length].replace('{x}',cible(n.k,n.x));if(n.k==='oil')s+=' ('+pct(n.oil)+')';return s}
+const hace=dt=>{const ms=dt*S.tMs;if(ms<15000)return t('now');if(ms<60000)return t('agoS',{n:Math.round(ms/1000)});return t('agoM',{n:Math.round(ms/60000)})};
+const heure=tk=>{const x=Math.round(tk*S.tMs/1000);return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+function corps(n){const fun=S.mode==='funny',k=fun&&n.k==='asset'?'fun':fun&&n.k==='mkt'?'funm':n.k,l=BODY[lang][k][n.pos?0:1];return l[n.tp%l.length].split('{x}').join(cible(n.k,n.x))}
+function reaction(n){const c=cibles(n,S.A);if(!c.length||n.t<1)return'';const v=c.reduce((s,i)=>s+pr(i,n.t)/pr(i,n.t-1)-1,0)/c.length;return`<small class="nr ${ud(v)}">${esc(BODY[lang].react.replace('{v}',pct(v)))}</small>`}
+function depeches(){
+  const vis=S.sim.news.filter(n=>n.t<=S.t);
+  $('news').innerHTML=vis.length?vis.slice().reverse().map(n=>`<li><i style="background:${n.pos?'var(--up)':'var(--down)'}"></i><span><small>${hace(S.t-n.t)}</small><b class="nt">${esc(titre(n))}</b><p class="nb">${esc(corps(n))}</p>${reaction(n)}</span></li>`).join(''):`<li class="vide" style="box-shadow:none;background:none">${t('noNews')}</li>`;
+}
+function bande(){
+  const vis=S.sim.news.filter(n=>n.t<=S.t);if(vis.length===S.nNews)return;S.nNews=vis.length;
+  const items=vis.slice(-6).reverse().map(n=>`<span><b class="${n.pos?'u':'d'}">${n.pos?'▲':'▼'}</b>${esc(titre(n))}</span>`).join('')||`<span>${esc(t('heroP'))}</span>`;
+  $('tape').innerHTML=items+items;
+}
+function classement(){
+  const cl=liste();const mx=Math.max(...cl.map(x=>x.valeur),1);
+  $('rank').innerHTML=cl.map((x,k)=>`<button class="rk ${x.moi?'moi':''} ${k===0?'or':''}" data-r="${esc(x.id)}"><span class="pos">${k+1}</span><span class="cn"><b>${esc(x.nom)}${x.moi?' · '+t('you'):''}</b>${x.desc?`<small>${esc(x.desc)}</small>`:''}<i class="bar" style="width:${x.valeur/mx*100}%"></i></span><span class="val" style="text-align:right;font-weight:600" class="num">${cr(x.valeur)}<br><em class="pill ${ud(x.valeur/DEPART-1)}">${pct(x.valeur/DEPART-1)}</em></span><span class="chev">›</span></button>`).join('');
+}
+function liste(){const v=val(),me={id:'me',nom:S.nom,valeur:v,cash:S.cash,pos:S.pos,real:S.real,moi:true};
+  const cl=S.multi?S.joueurs.map(j=>j.pid===pid?me:{id:j.pid,nom:j.nom,valeur:valeurDe(j.cash,j.pos||{}),cash:j.cash,pos:j.pos||{},real:j.real||{}}):[me,...bots(S.t)];
+  if(S.multi&&!cl.some(x=>x.moi))cl.push(me);return cl.sort((a,b)=>b.valeur-a.valeur)}
+function joueur(){
+  const x=liste().find(y=>y.id===S.selR);if(!x){$('voileP').hidden=true;S.selR=null;return}
+  const perf=x.valeur/DEPART-1,ids=[...new Set([...Object.keys(x.pos||{}).filter(i=>x.pos[i].q),...Object.keys(x.real||{})])].filter(i=>S.A[i]);
+  let inv=0,rt=0;for(const i in x.pos)inv+=Math.abs(x.pos[i].q||0)*pr(+i);for(const i in x.real)rt+=x.real[i];
+  $('jNom').textContent=x.nom+(x.moi?' · '+t('you'):'');$('jNom').nextElementSibling.textContent=x.desc||t('tPf');$('jAv').textContent=x.nom[0]||'?';
+  $('jVal').textContent=cr(x.valeur);const jp=$('jPerf');jp.textContent=pct(perf);jp.className='pill '+ud(perf);
+  $('jStats').innerHTML=[[t('cash'),cr(x.cash)],[t('invested'),cr(inv)],[t('realized'),`<span class="${ud(rt)}">${rt>=0?'+':'−'}${cr(Math.abs(rt))}</span>`]].map(s=>`<div>${s[0]}<b>${s[1]}</b></div>`).join('');
+  const g={};for(const i in x.pos){const q=x.pos[i].q;if(q&&S.A[i]){const kk=S.mode==='funny'?S.A[i].reg:S.A[i].sec;g[kk]=(g[kk]||0)+Math.abs(q)*pr(+i)}}
+  const parts=[...Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([kk,v])=>[S.mode==='funny'?kk:secL(kk),v,S.mode==='funny'?CC[kk]:SC[kk]]),[t('cash2'),Math.max(0,x.cash),'var(--line)']],sum=parts.reduce((a,p)=>a+p[1],0)||1;
+  $('jAlloc').innerHTML=parts.map(p=>`<i style="width:${p[1]/sum*100}%;background:${p[2]}"></i>`).join('');
+  $('jLeg').innerHTML=parts.map(p=>`<span><i style="background:${p[2]}"></i>${esc(p[0])}<em>${nf(0).format(p[1]/sum*100)} %</em></span>`).join('');
+  const rows=ids.map(i=>{const a=S.A[i],o=x.pos[i]||{q:0,c:0},p=pr(+i),un=o.q?o.q*p-o.c:0,re=(x.real||{})[i]||0,tot=un+re;return{i,a,o,p,un,re,tot}}).sort((a,b)=>b.tot-a.tot);
+  $('jList').innerHTML=rows.length?rows.map(r=>`<div class="prow"><span class="ic" style="--c:${couleur(r.a)}">${icone(r.a)}</span><span class="cn"><b>${esc(S.mode==='expert'?r.a.tk+' · '+r.a.nm:nom(r.a))}</b><small>${r.o.q?(r.o.q<0?t('short')+' · ':'')+t('qty',{q:Math.abs(r.o.q)})+' · '+t('avg')+' '+px(Math.abs(r.o.c/r.o.q)):t('closedPos')}${r.re?' · '+t('realized')+' '+(r.re>=0?'+':'−')+cr(Math.abs(r.re)):''}</small></span><span class="val">${r.o.q?cr(r.o.q*r.p):'—'}<em class="pill ${ud(r.tot)}">${r.tot>=0?'+':'−'}${cr(Math.abs(r.tot))}</em></span></div>`).join(''):`<p class="vide">${t('none')}</p>`;
+}
+
+function dividendes(){
+  if(S.mode!=='expert')return;let tot=0;
+  DIVT.forEach(d=>{if(S.t>=d&&S.divT<d){for(const i in S.pos){const a=S.A[i],o=S.pos[i],m=o.q*pr(+i,d)*a.div/100/4;S.cash+=m;S.real[i]=(S.real[i]||0)+m;tot+=m}S.divT=d}});
+  if(tot){S.cash=Math.round(S.cash*100)/100;sauver();toast(t('dividend',{v:(tot>=0?'+':'−')+cr(Math.abs(tot))}))}
+}
+
+// ---------- vues ----------
+const PANES={market:'pMarket',pf:'pPf',tips:'pTips',rank:'pRank',news:'pNews'};
+const mq=matchMedia('(max-width:1000px)');
+function setView(v){S.view=v;if(v!=='market')S.aside=v;
+  const mob=mq.matches;for(const k in PANES){const on=mob?k===v:(k==='market'||k===S.aside);$(PANES[k]).toggleAttribute('data-on',on)}
+  $('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  $('asideTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.aside));
+  if(mob)window.scrollTo(0,0)}
+$('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)};
+$('asideTabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)};
+mq.addEventListener('change',()=>setView(S.view));
+$('bPause').onclick=()=>{const p=S.partie;if(S.multi||!p)return;if(p.pause){p.debut+=Date.now()-p.pause;p.pause=0}else p.pause=Date.now();sauver();rendu(true)};
+
+// ---------- feuille d'ordre ----------
+function ouvrir(i,side){S.sel=i;S.help=null;S.side=side||((S.pos[i]?.q||0)<0?'buy':'buy');$('rng').value=25;$('sheet').hidden=false;feuille()}
+function fermer(){S.sel=null;$('sheet').hidden=true}
+$('bFerme').onclick=fermer;$('sheet').onclick=e=>{if(e.target.id==='sheet')fermer()};
+addEventListener('keydown',e=>{if(e.key==='Escape')fermer()});
+const ouvert=()=>S.partie&&!S.partie.pause&&now()>=S.partie.debut&&!S.fini&&S.t<NT;
+function maxQ(){const i=S.sel,p=pr(i),q=S.pos[i]?.q||0;
+  if(S.side==='buy')return Math.max(0,Math.floor(S.cash/(p*(1+F))));
+  if(q>0)return q;if(S.mode==='expert')return Math.max(0,Math.floor((val()*.5-expo())/p));return 0}
+function qteSel(){const m=maxQ(),pc=+$('rng').value;let q=Math.floor(m*pc/100);if(pc>0&&!q&&m)q=1;return q}
+function feuille(){
+  const i=S.sel,a=S.A[i],p=pr(i),v=p/a.p0-1,o=S.pos[i]||{q:0,c:0};
+  const ic=$('fIc');ic.style.setProperty('--c',couleur(a));ic.innerHTML=icone(a);
+  $('fNom').textContent=nom(a);$('fSub').textContent=S.mode==='funny'?a.tag[li()]:sub(a);
+  $('fPrix').textContent=px(p);const fv=$('fVar');fv.textContent=pct(v);fv.className='pill '+ud(v);
+  graphe(i,o);
+  const st=[[t('held'),o.q?t('qty',{q:o.q}):'—'],[t('avg'),o.q?px(Math.abs(o.c/o.q)):'—'],[t('pl'),o.q?(()=>{const pl=o.q*p-o.c;return`<span class="${ud(pl)}">${pl>=0?'+':'−'}${cr(Math.abs(pl))}</span>`})():'—']];
+  if(S.mode==='expert'){const P=S.sim.P[i],T=S.t,r=rsi(P,T),ma=P.slice(Math.max(0,T-19),T+1).reduce((s,x,k,ar)=>s+x/ar.length,0),rets=[];for(let k=Math.max(1,T-19);k<=T;k++)rets.push(Math.log(P[k]/P[k-1]));const mu=rets.reduce((s,x)=>s+x,0)/(rets.length||1),sd=Math.sqrt(rets.reduce((s,x)=>s+(x-mu)**2,0)/(rets.length||1));
+    const per=a.per*p/a.p0,same=S.A.map((b,j)=>b.sec===a.sec?b.per*pr(j)/b.p0:null).filter(x=>x!=null),avgPer=same.reduce((x,y)=>x+y,0)/same.length,dy=a.div*a.p0/p,dm=p/ma-1,vo=sd*100;
+    const tg=(c,ar,k)=>({c,ar,k});
+    const eR=r==null?tg('n','●','e_neu'):r>70?tg('r','▲','e_hot'):r<30?tg('g','▼','e_cold'):tg('n','●','e_neu');
+    const eP=per>avgPer*1.15?tg('r','▲','e_exp'):per<avgPer*.85?tg('g','▼','e_cheap'):tg('n','●','e_fair');
+    const eD=!a.div?tg('n','●','e_dnone'):dy>=3?tg('g','▲','e_dhi'):dy>=1?tg('n','●','e_dmid'):tg('a','▼','e_dlo');
+    const eM=dm>.06?tg('a','▲','e_stretch'):dm>=0?tg('g','▲','e_above'):dm>-.06?tg('r','▼','e_below'):tg('a','▼','e_sunk');
+    const eV=vo<1.2?tg('g','▼','e_vlo'):vo<2.2?tg('n','●','e_vmid'):tg('r','▲','e_vhi');
+    const eB=a.beta<.9?tg('g','▼','e_def'):a.beta<=1.15?tg('n','●','e_mkt'):tg('a','▲','e_agg');
+    st.push([t('rsi'),r==null?'—':Math.round(r),'rsi',eR],[t('per'),nf(1).format(per),'per',eP,t('e_sec',{v:nf(1).format(avgPer)})],[t('div'),nf(2).format(dy)+' %','div',eD],[t('ma'),pct(dm),'ma',eM],[t('vol'),nf(2).format(vo)+' %','vol',eV],[t('beta'),nf(1).format(a.beta),'beta',eB])}
+  $('stats').innerHTML=st.map(x=>x[2]?`<button data-k="${x[2]}" class="${S.help===x[2]?'sel':''}"><span class="sl">${x[0]}</span><b>${x[1]}</b><em class="tg ${x[3].c}">${x[3].ar} ${esc(t(x[3].k))}</em></button>`:`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
+  const hb=$('help');if(S.mode==='expert'&&S.help&&HELP[lang][S.help]){const it=st.find(x=>x[2]===S.help);hb.hidden=false;hb.innerHTML=`<b>${esc(it[0])}</b> <em class="tg ${it[3].c}">${it[3].ar} ${esc(t(it[3].k))}</em><p>${esc(HELP[lang][S.help])}${it[4]?' <span style="color:var(--ink)">'+esc(it[4])+'</span>':''}</p>`}else{hb.hidden=true;hb.innerHTML=''}
+  $('bSideSell').textContent=t('sell');
+  $('side').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.side));
+  majOrdre();
+}
+function majOrdre(){
+  if(S.sel===null)return;const p=pr(S.sel),q=qteSel(),o=S.pos[S.sel]||{q:0},buy=S.side==='buy';
+  const mont=q*p*(buy?1+F:1-F);$('mVal').textContent=cr(mont);
+  $('sum').textContent=q?`${t('qty',{q})} × ${px(p)} · ${t('fees')}${S.mode==='expert'&&!buy&&o.q<=0?' · '+t('shortNote'):''}`:(maxQ()?'':t(buy?'cash':'nothing')+(buy?' : 0':''));
+  const ok=$('bOk');ok.disabled=!ouvert()||!q;ok.style.background=buy?'var(--brand)':'var(--down)';
+  ok.textContent=(buy?(o.q<0?t('cover'):t('buy')):t('sell'))+(q?' · '+cr(mont):'');
+}
+$('rng').oninput=majOrdre;
+$('stats').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.help=S.help===b.dataset.k?null:b.dataset.k;feuille()};
+$('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(b){$('rng').value=b.dataset.p;majOrdre()}};
+$('side').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.side=b.dataset.s;feuille()}};
+$('bOk').onclick=()=>{if(!ouvert()||S.sel===null)return;const q=qteSel();if(!q)return;executer(S.sel,S.side==='buy'?q:-q)};
+function executer(i,dq){
+  const p=pr(i),buy=dq>0;let rem=Math.abs(dq);const o=S.pos[i]||{q:0,c:0};let{q,c}=o;
+  if(buy&&rem*p*(1+F)>S.cash+1e-6)return;
+  if(!buy&&rem>Math.max(0,q)&&S.mode!=='expert')return;
+  if(q&&(q>0)!==buy){const k=Math.min(rem,Math.abs(q)),bp=c*k/Math.abs(q),flux=buy?-k*p*(1+F):k*p*(1-F);S.real[i]=(S.real[i]||0)+flux-bp;c-=bp;q+=buy?k:-k;rem-=k}
+  if(rem>0){c+=buy?rem*p*(1+F):-rem*p*(1-F);q+=buy?rem:-rem}
+  S.cash=Math.round((S.cash+(buy?-1:1)*Math.abs(dq)*p*(buy?1+F:1-F))*100)/100;
+  if(q)S.pos[i]={q,c:Math.round(c*100)/100};else delete S.pos[i];
+  if(S.mode==='expert'&&expo()>val()*.5+1){rendu(true);}
+  S.nOrd++;sauver();fermer();toast(t('done',{side:buy?t('buy'):t('sell'),q:Math.abs(dq),n:S.mode==='expert'?S.A[i].tk:nom(S.A[i]),p:px(p)}));rendu(true);
+}
+let chart=ls.get('corb-chart')||'c';
+$('gDet').addEventListener('click',()=>{chart=chart==='c'?'l':'c';ls.set('corb-chart',chart);if(S.sel!==null)graphe(S.sel,S.pos[S.sel]||{q:0,c:0})});
+function graphe(i,o){(chart==='l'?ligne:bougies)(i,o);const svg=$('gDet');svg.insertAdjacentHTML('beforeend',`<text x="8" y="18" font-size="11" fill="var(--mute)">${esc(t(chart==='l'?'chL':'chC'))} · ${esc(t('chTap'))}</text>`)}
+function ligne(i,o){
+  const svg=$('gDet'),w=svg.clientWidth||560,h=240,P=S.sim.P[i].slice(0,S.t+1),a=S.A[i],n=P.length;
+  const ma=P.map((v,k)=>{const sl=P.slice(Math.max(0,k-9),k+1);return sl.reduce((s,x)=>s+x,0)/sl.length});
+  let sx=0,sy=0,sxy=0,sxx=0;P.forEach((v,k)=>{sx+=k;sy+=v;sxy+=k*v;sxx+=k*k});const den=n*sxx-sx*sx||1,b=(n*sxy-sx*sy)/den,a0=(sy-b*sx)/n;
+  const avg=o.q?Math.abs(o.c/o.q):null,vals=[...P,a.p0,a0,a0+b*(n-1)];if(avg)vals.push(avg);
+  let mn=Math.min(...vals),mx=Math.max(...vals);const pad=(mx-mn)*.08||mx*.01||1;mn-=pad;mx+=pad;
+  const RA=56,W=w-RA,span=Math.max(n-1,40),x=k=>k/span*(W-8)+4,y=v=>8+(mx-v)/(mx-mn)*(h-34);
+  let g='';for(let j=0;j<=4;j++){const v=mn+(mx-mn)*j/4,yy=y(v);g+=`<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${W+6}" y="${yy+4}" font-size="10.5" fill="var(--mute)" font-family="var(--mono)">${px(v)}</text>`}
+  const last=P.at(-1),lc=last>=a.p0?'var(--up)':'var(--down)',ly=y(last),path='M'+P.map((v,k)=>x(k).toFixed(1)+' '+y(v).toFixed(1)).join('L');
+  const mp='M'+ma.map((v,k)=>x(k).toFixed(1)+' '+y(v).toFixed(1)).join('L');
+  const tc=b>=0?'var(--up)':'var(--down)',tp=(b*(n-1))/(a0||1);
+  const pm=avg?`<line x1="0" x2="${W}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--brand)" stroke-dasharray="4 3"/><text x="8" y="${y(avg)-4}" font-size="10.5" fill="var(--brand)" font-weight="700">${t('avg')} ${px(avg)}</text>`:'';
+  svg.innerHTML=`${g}<line x1="0" x2="${W}" y1="${y(a.p0)}" y2="${y(a.p0)}" stroke="var(--mute)" stroke-dasharray="1 3"/>${pm}<path d="${path}L${x(n-1)} ${h-18}L${x(0)} ${h-18}Z" fill="${lc}" opacity=".12"/><path d="${path}" fill="none" stroke="${lc}" stroke-width="2.2" stroke-linejoin="round"/><path d="${mp}" fill="none" stroke="var(--sun)" stroke-width="1.5" opacity=".9"/><line x1="${x(0)}" x2="${x(n-1)}" y1="${y(a0)}" y2="${y(a0+b*(n-1))}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 4" opacity=".75"/><circle cx="${x(n-1)}" cy="${ly}" r="4" fill="${lc}"/><rect x="${W+1}" y="${ly-9}" width="${RA-2}" height="18" rx="2" fill="${lc}"/><text x="${W+6}" y="${ly+4}" font-size="11" font-weight="700" fill="#000" font-family="var(--mono)">${px(last)}</text><line x1="0" x2="${W}" y1="${h-18}" y2="${h-18}" stroke="var(--line)"/><text x="8" y="${h-5}" font-size="10.5" fill="#fff" opacity=".8">— — ${esc(t('chTr'))} <tspan fill="${tc}" font-weight="700">${pct(tp)}</tspan></text><text x="${W-8}" y="${h-5}" text-anchor="end" font-size="10.5" fill="var(--sun)">— ${esc(t('chMa'))}</text>`;
+}
+function bougies(i,o){
+  const svg=$('gDet'),w=svg.clientWidth||560,h=240,P=S.sim.P[i].slice(0,S.t+1),a=S.A[i],k=S.t>100?3:S.t>45?2:1,C=[];
+  for(let x=0;x<P.length;x+=k){const seg=P.slice(Math.max(0,x-1),x+k);C.push({o:seg[0],c:seg.at(-1),h:Math.max(...seg),l:Math.min(...seg)})}
+  const avg=o.q?Math.abs(o.c/o.q):null,vals=[...P,a.p0];if(avg)vals.push(avg);
+  let mn=Math.min(...vals),mx=Math.max(...vals);const pad=(mx-mn)*.08||mx*.01||1;mn-=pad;mx+=pad;
+  const RA=56,W=w-RA,y=v=>8+(mx-v)/(mx-mn)*(h-34),nC=Math.max(C.length,Math.ceil(40/k)),cw=W/nC,bw=Math.max(1.5,cw*.64),xc=j=>j*cw+cw/2;
+  let g='';for(let j=0;j<=4;j++){const v=mn+(mx-mn)*j/4,yy=y(v);g+=`<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${W+6}" y="${yy+4}" font-size="10.5" fill="var(--mute)" font-family="var(--mono)">${px(v)}</text>`}
+  const cs=C.map((c,j)=>{const col=c.c>=c.o?'var(--up)':'var(--down)',t1=y(Math.max(c.o,c.c)),b1=Math.max(1,y(Math.min(c.o,c.c))-t1);return`<line x1="${xc(j)}" x2="${xc(j)}" y1="${y(c.h)}" y2="${y(c.l)}" stroke="${col}"/><rect x="${xc(j)-bw/2}" y="${t1}" width="${bw}" height="${b1}" fill="${col}"/>`}).join('');
+  const last=P.at(-1),lc=last>=a.p0?'var(--up)':'var(--down)',ly=y(last);
+  const pm=avg?`<line x1="0" x2="${W}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--brand)" stroke-dasharray="4 3"/><text x="4" y="${y(avg)-4}" font-size="10.5" fill="var(--brand)" font-weight="700">${t('avg')} ${px(avg)}</text>`:'';
+  const nws=S.sim.news.filter(n=>n.t<=S.t&&cibles(n,S.A).includes(i)).map(n=>`<rect x="${xc(Math.floor(n.t/k))-3}" y="${h-14}" width="6" height="6" fill="${n.pos?'var(--up)':'var(--down)'}"/>`).join('');
+  svg.innerHTML=`${g}<line x1="0" x2="${W}" y1="${y(a.p0)}" y2="${y(a.p0)}" stroke="var(--mute)" stroke-dasharray="1 3"/>${pm}${cs}<line x1="0" x2="${W}" y1="${ly}" y2="${ly}" stroke="${lc}" stroke-dasharray="2 2" opacity=".6"/><rect x="${W+1}" y="${ly-9}" width="${RA-2}" height="18" rx="2" fill="${lc}"/><text x="${W+6}" y="${ly+4}" font-size="11" font-weight="700" fill="#000" font-family="var(--mono)">${px(last)}</text><line x1="0" x2="${W}" y1="${h-18}" y2="${h-18}" stroke="var(--line)"/>${nws}`;
+}
+
+// ---------- fin ----------
+function terminer(){
+  S.fini=true;fermer();const cl=liste(),rg=cl.findIndex(x=>x.moi)+1,v=val();
+  $('fTitre').textContent=rg===1?t('win'):t('place',{r:rg,n:cl.length});
+  const top=cl.slice(0,3),ordre=[top[1],top[0],top[2]],hh=[110,150,80],cc=['#c9ccdb','#ffcf3a','#e8a46b'];
+  $('podium').innerHTML=ordre.map((x,k)=>x?`<div><b>${esc(x.nom)}</b>${cr(x.valeur)}<i style="height:${hh[k]}px;background:${cc[k]}">${[2,1,3][k]}</i></div>`:'<div></div>').join('');
+  const idx=S.A.reduce((s,a,i)=>s+pr(i)/a.p0,0)/S.A.length-1,mine=v/DEPART-1;
+  const pl={};for(const i in S.real)pl[i]=S.real[i];for(const i in S.pos)pl[i]=(pl[i]||0)+S.pos[i].q*pr(+i)-S.pos[i].c;
+  const ks=Object.keys(pl).sort((a,b)=>pl[b]-pl[a]);
+  const res=AN.map(()=>[0,0]);S.sim.tips.forEach(x=>{if(x.f==null){res[x.an][1]++;if(x.ok)res[x.an][0]++}});
+  const bi=res.map((r,k)=>[k,r[1]?r[0]/r[1]:0]).sort((a,b)=>b[1]-a[1])[0][0];
+  const lab=i=>S.mode==='expert'?S.A[i].tk:nom(S.A[i]);
+  $('debrief').innerHTML=[[t('vsIdx'),`<span class="${ud(mine-idx)}">${pct(mine-idx)}</span>`],[t('trades'),S.nOrd],[t('best'),ks.length?esc(lab(ks[0]))+` <small class="${ud(pl[ks[0]])}">${pct(pl[ks[0]]/DEPART)}</small>`:'—'],[t('worst'),ks.length>1?esc(lab(ks.at(-1)))+` <small class="${ud(pl[ks.at(-1)])}">${pct(pl[ks.at(-1)]/DEPART)}</small>`:'—'],[t('tipsAcc'),AN[bi].n+' · '+t('record',{ok:res[bi][0],n:res[bi][1]})],[t('total'),cr(v)]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
+  $('voileF').hidden=false;
+}
+
+$('rank').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;S.selR=b.dataset.r;$('voileP').hidden=false;joueur()};
+$('bFermeP').onclick=()=>{S.selR=null;$('voileP').hidden=true};$('voileP').onclick=e=>{if(e.target.id==='voileP'){S.selR=null;$('voileP').hidden=true}};
+addEventListener('keydown',e=>{if(e.key==='Escape'){S.selR=null;$('voileP').hidden=true}});
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;$('toasts').appendChild(d);setTimeout(()=>d.remove(),2600)}
+function quitter(){reset();if(!S.multi)ls.del('corb-solo');ls.del('corb-session');S.multi=false;S.mode=null;$('voileF').hidden=true;fermer();vue('accueil')}
+document.querySelectorAll('[data-quit]').forEach(b=>b.onclick=quitter);
+function confirmer(){
+  const host=S.multi&&S.partie?.hote===pid;
+  $('cTxt').textContent=!S.multi?t('cfSolo'):host?t('cfHost'):t('cfMulti');
+  const bs=!S.multi?[['endNow','fin','var(--down)']]:host?[['closeAll','tous','var(--down)'],['leave','part','var(--ink)']]:[['leave','part','var(--down)']];
+  bs.push(['cancel','non','']);
+  $('cBtns').innerHTML=bs.map(b=>`<button class="btn${b[2]?'':' ghost'}" data-c="${b[1]}" style="${b[2]?'background:'+b[2]+';color:#fff':''}">${t(b[0])}</button>`).join('');
+  $('voileC').hidden=false;$('cBtns').querySelector('[data-c=non]').focus();
+}
+document.querySelectorAll('[data-fin]').forEach(b=>b.onclick=confirmer);
+$('voileC').onclick=e=>{const b=e.target.closest('[data-c]');if(e.target.id==='voileC'||b?.dataset.c==='non'){$('voileC').hidden=true;return}if(!b)return;$('voileC').hidden=true;
+  const c=b.dataset.c;
+  if(c==='fin'){S.partie.clos=Date.now();S.partie.pause=0;sauver();rendu(true)}
+  else if(c==='tous'){db.doc('parties/'+S.code).update({clos:Date.now()}).catch(()=>toast(t('errConn')))}
+  else quitter()};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('voileC').hidden=true});
+
+// ---------- démo accueil ----------
+const DB=[64,128,96,48,72,88,56,150,38,82],DC=['ENRG','TECH','HLTH','FOOD','BANK','INDU','TRNS','LUXE','TELE','REIT'],D={r:rng(20261220),P:DB.map(p=>[p]),I:[100]};
+function dStep(){const m=gauss(D.r)*.0025;D.P.forEach((a,i)=>{a.push(Math.round(a.at(-1)*Math.exp(m+gauss(D.r)*.005+.0003)*100)/100);if(a.length>240)a.shift()});D.I.push(D.P.reduce((s,a,i)=>s+a.at(-1)/DB[i],0)/DB.length*100);if(D.I.length>240)D.I.shift()}
+for(let k=0;k<110;k++)dStep();
+let dLast=performance.now();
+const smooth=pts=>{let d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);for(let k=0;k<pts.length-1;k++){const p0=pts[k-1]||pts[k],p1=pts[k],p2=pts[k+1],p3=pts[k+2]||p2;d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d};
+function dRender(){
+  if($('accueil').hidden)return;const svg=$('dChart'),w=svg.clientWidth||520,h=svg.clientHeight||300,N=46,I=D.I.slice(-N-1);
+  const red=matchMedia('(prefers-reduced-motion:reduce)').matches,f=red?1:Math.min(1,(performance.now()-dLast)/1300);
+  const mn=Math.min(...I),mx=Math.max(...I),pd=(mx-mn)*.25||1,lo=mn-pd,hi=mx+pd,R0=w-40,step=R0/(N-2);
+  const y=v=>h*.22+(hi-v)/(hi-lo)*(h*.7);
+  const L=I.length-1,pts=I.map((v,k)=>[k===L?R0:R0-(L-1-k)*step-f*step,y(k===L?I[k-1]+(v-I[k-1])*f:v)]);
+  const d=smooth(pts),end=pts.at(-1);
+  $('dLine').setAttribute('d',d);$('dArea').setAttribute('d',d+`L${end[0]} ${h}L${pts[0][0]} ${h}Z`);
+  ['dDot','dRing'].forEach(id=>{$(id).setAttribute('cx',end[0]);$(id).setAttribute('cy',end[1])});
+  if(!$('dGrid').childElementCount||$('dGrid').dataset.w!=w){$('dGrid').dataset.w=w;$('dGrid').innerHTML=[1,2,3].map(k=>`<line x1="0" x2="${w}" y1="${h*k/4}" y2="${h*k/4}" stroke="rgb(255 255 255/.05)"/>`).join('')}
+  const v=D.I.at(-1)/100-1,dv=$('dVar');dv.textContent=pct(v);dv.className='pill '+ud(v);
+}
+function dLoop(){dRender();requestAnimationFrame(dLoop)}
+setInterval(()=>{if(!$('accueil').hidden){dStep();dLast=performance.now()}},1300);
+appliquer();dLoop();
+const ses=ls.get('corb-session'),sst=ls.get('corb-solo');
+if(ses?.solo&&sst?.partie)solo(ses.nom||'Vous',sst);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({nom:$('nom').value,code:$('codeIn').value}));
+const boot=d=>{if(d?.nom&&!$('nom').value)$('nom').value=d.nom;if(d?.code)$('codeIn').value=d.code};
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
