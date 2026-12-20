@@ -693,7 +693,7 @@ function simuler(seed,mode,A){
 }
 
 // ---------- état ----------
-let lang=ls.get('corb-lang')||(LANGS.find(l=>(navigator.language||'').startsWith(l))||'fr');
+let lang=ls.get('corb-lang')||(LANGS.find(l=>(navigator.language||'').startsWith(l))||'en');
 let pid=ls.get('corb-pid');if(!pid){pid=Math.random().toString(36).slice(2,10);ls.set('corb-pid',pid)}
 let db=null,dbEtat='attente';
 const S={mode:null,code:null,nom:'',partie:null,joueurs:[],cash:DEPART,pos:{},real:{},nOrd:0,divT:0,A:null,sim:null,N:NT,tMs:0,t:-1,sel:null,side:'buy',view:'market',aside:'pf',fini:false,unsub:[],filt:'all',tri:'chg',allocBy:'sec',nNews:-1,setup:{kind:'solo',mode:'amateur',duree:30,bots:2}};
